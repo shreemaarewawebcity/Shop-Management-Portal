@@ -212,6 +212,9 @@
         </label>
         <div id="cloudPinErrorMsg" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5 text-center"></div>
         <div id="cloudPinStatusMsg" class="hidden text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 rounded-xl px-3.5 py-2.5 text-center"></div>
+        <button type="button" id="offlineUnlockFallbackBtn" onclick="unlockOfflineLocalFallback()" class="hidden w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-xl font-bold text-xs transition">
+          📶 Continue Offline (Open Local Data Only)
+        </button>
         <button type="submit" id="cloudPinSubmitBtn" class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-black text-sm shadow-lg shadow-blue-600/20 transition flex items-center justify-center space-x-2">
           <i data-lucide="unlock" class="w-4 h-4"></i>
           <span>Unlock &amp; Sync Cloud</span>
@@ -12665,7 +12668,12 @@ renderSection7InvoiceShowcase();
         }
         if (!isAuto) {
           if (stEl) stEl.classList.add('hidden');
-          if (errEl) { errEl.textContent = '⚠️ Internet connection nahi hai ya Apps Script URL unreachable hai.'; errEl.classList.remove('hidden'); }
+          if (errEl) {
+            errEl.textContent = '⚠️ Cloud connect nahi ho paya (' + (e && e.message ? e.message : 'Network/CORS') + '). GitHub link par kholein ya Apps Script me "Who has access: Anyone" check karein.';
+            errEl.classList.remove('hidden');
+          }
+          const offBtn = document.getElementById('offlineUnlockFallbackBtn');
+          if (offBtn) offBtn.classList.remove('hidden');
           if (btn) btn.disabled = false;
         }
         return false;
@@ -12678,6 +12686,13 @@ renderSection7InvoiceShowcase();
       const remember = Boolean(document.getElementById('rememberTrustedPinCheck')?.checked);
       if (!pin) return;
       await unlockWithPin(pin, remember, false);
+    }
+
+    function unlockOfflineLocalFallback() {
+      const overlay = document.getElementById('cloudPinLockOverlay');
+      if (overlay) overlay.classList.add('hidden');
+      setCloudStatusUI('offline', 'Local Mode');
+      showToast('📶 Local Mode me khul gaya (Cloud sync abhi off hai).', 'info');
     }
 
     function lockPortalNow() {
