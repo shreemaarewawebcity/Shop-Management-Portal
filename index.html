@@ -1551,6 +1551,10 @@
               <i data-lucide="layers" class="w-4 h-4"></i>
               <span>📋 Bulk Agent Policies</span>
             </button>
+            <button onclick="openAgentRenewalShareModal()" class="px-4 py-2 bg-violet-600 hover:bg-violet-500 text-white rounded-2xl font-bold text-xs shadow-md transition flex items-center space-x-1.5">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>📤 Agent Renewal Data</span>
+            </button>
             <button onclick="openAgentCashTallyModal()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-2xl font-bold text-xs shadow-md transition flex items-center space-x-1.5">
               <i data-lucide="banknote" class="w-4 h-4"></i>
               <span>💵 Agent Settlement</span>
@@ -3740,7 +3744,7 @@
             <span class="font-bold text-cyan-800 text-xs" id="agentTallyPolicyCount">0 Policies</span>
           </div>
           <div class="text-right pl-3 border-l border-emerald-200">
-            <span class="text-slate-500 text-[10px] block">Target Expected Cash:</span>
+            <span class="text-slate-500 text-[10px] block">Expected Target (Total Premium):</span>
             <span class="font-black text-emerald-700 text-base font-mono" id="agentTallyTargetCash">₹0</span>
           </div>
         </div>
@@ -5424,6 +5428,7 @@
 
       // Ensure critical arrays and objects exist
       if (!appState.profile) appState.profile = JSON.parse(JSON.stringify(defaultData.profile));
+      if (!appState.invoiceTemplate) appState.invoiceTemplate = 'classic';
       if (!Array.isArray(appState.masterServices) || appState.masterServices.length === 0) {
         appState.masterServices = JSON.parse(JSON.stringify(defaultData.masterServices));
       }
@@ -8395,7 +8400,6 @@
 
       (appState.savedCustomers || []).forEach(sc => upsert(sc.name, sc.mobile, '', 'Saved Customer'));
       (appState.dailySales || []).forEach(s => upsert(s.customer, s.mobile, s.date, 'Shop Billing'));
-      (appState.licRecords || []).forEach(l => upsert(l.customer, l.mobile, l.date, 'LIC'));
 
       return Object.values(map)
         .map(c => ({ ...c, sourceLabel: Array.from(c.sources).join(' + ') }))
@@ -8723,7 +8727,7 @@
       let list = [...(appState.masterAgents || [])].sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
       
       if (search) {
-        list = list.filter(ag => ag.name.toLowerCase().includes(search) || String(ag.code || '').includes(search));
+        list = list.filter(ag => (ag.name || '').toLowerCase().includes(search) || String(ag.code || '').toLowerCase().includes(search) || String(ag.phone || '').includes(search));
       }
       tbody.innerHTML = '';
       list.forEach(ag => {
@@ -8732,8 +8736,8 @@
         tr.className = 'hover:bg-slate-50 transition border-b border-slate-100';
         tr.innerHTML = `
           <td class="p-3 font-bold text-slate-800">${ag.name}</td>
-          <td class="p-3 font-mono text-cyan-700">${ag.code || 'LIC'}</td>
-          <td class="p-3 font-mono text-slate-600">${ag.phone || '--'}</td>
+          <td class="p-3 font-mono ${ag.code ? 'text-cyan-700 font-bold' : 'text-amber-600 font-bold'}">${ag.code || '⚠️ Add Code'}</td>
+          <td class="p-3 font-mono ${ag.phone ? 'text-slate-700' : 'text-amber-600 font-bold'}">${ag.phone || '⚠️ Add Mobile'}</td>
           <td class="p-3 text-center font-bold text-slate-700">${count} policies</td>
           <td class="p-3 text-right whitespace-nowrap space-x-1">
             <button onclick="openEditMasterAgentModal('${ag.id}')" class="px-2 py-1 bg-cyan-50 hover:bg-cyan-100 text-cyan-700 rounded-lg text-xs font-bold" title="Edit Agent">
@@ -8971,10 +8975,15 @@
         advance: totalAdv,
         items: txs.map((t, idx) => ({
           sr: idx + 1,
-          desc: `${t.service} (#${t.id}) - ${formatDisplayDate(t.date)}${Number(t.discount) > 0 ? ` <span class="text-[9px] text-emerald-600 font-normal">(Disc: −₹${t.discount})</span>` : ''}`,
+          date: t.date || '',
+          tokenNo: (t.tokenNo && String(t.tokenNo).length <= 8) ? ('#' + t.tokenNo) : ('#' + t.id),
+          desc: `${t.service}`,
           qty: t.qty || 1,
           rate: t.rate || t.actual,
+          paid: Number(t.paid !== undefined ? t.paid : (t.actual || t.gross || 0)),
+          discount: Number(t.discount || 0),
           amount: t.actual || t.gross,
+          mode: t.mode || 'Cash',
           appNo: t.appNo || '',
           referredCustomerName: t.referredCustomerName || t.fatherName || '',
           dob: t.dob || '',
@@ -9240,28 +9249,38 @@
           : '';
       };
 
+      const fmtItemDate = (it) => formatDisplayDate((it && it.date) || record.date);
+      const fmtItemToken = (it) => (it && it.tokenNo) ? it.tokenNo : ((record.tokenNo && String(record.tokenNo).length <= 8) ? ('#' + record.tokenNo) : ('#' + record.id));
+      const fmtItemPay = (it) => Number(it && it.paid !== undefined ? it.paid : (it && it.amount !== undefined ? it.amount : (record.paid !== undefined ? record.paid : (record.actual || record.gross || 0))));
+      const fmtItemDisc = (it) => Number(it && it.discount !== undefined ? it.discount : (record.discount || 0));
+
       let itemsHtml = '';
       if (Array.isArray(record.items) && record.items.length > 0) {
-        itemsHtml = record.items.map(it => `
+        itemsHtml = record.items.map(it => {
+          const disc = fmtItemDisc(it);
+          const pay = fmtItemPay(it);
+          return `
           <tr class="border-b border-slate-200">
-            <td class="py-1.5 px-2 text-center text-slate-500 font-mono">${it.sr}</td>
+            <td class="py-1.5 px-2 text-slate-600 font-mono whitespace-nowrap">${fmtItemDate(it)}</td>
+            <td class="py-1.5 px-2 text-center font-mono font-bold text-blue-700 whitespace-nowrap">${fmtItemToken(it)}</td>
             <td class="py-1.5 px-2 text-slate-900 font-semibold">${it.desc}${buildTrackingLine(it)}</td>
-            <td class="py-1.5 px-2 text-center font-bold">${it.qty}</td>
-            <td class="py-1.5 px-2 text-right font-mono">₹${it.rate}</td>
-            <td class="py-1.5 px-2 text-right font-mono font-bold">₹${it.amount}</td>
-          </tr>
-        `).join('');
+            <td class="py-1.5 px-2 text-right font-mono font-bold text-slate-900 whitespace-nowrap">₹${pay}</td>
+            <td class="py-1.5 px-2 text-right font-mono ${disc > 0 ? 'text-emerald-700 font-bold' : 'text-slate-400'} whitespace-nowrap">${disc > 0 ? '−₹' + disc : '₹0'}</td>
+          </tr>`;
+        }).join('');
       } else {
+        const disc = Number(record.discount || 0);
+        const pay = Number(record.paid !== undefined ? record.paid : (record.actual || record.gross || 0));
         itemsHtml = `
           <tr class="border-b border-slate-200">
-            <td class="py-1.5 px-2 text-center text-slate-500 font-mono">1</td>
+            <td class="py-1.5 px-2 text-slate-600 font-mono whitespace-nowrap">${formatDisplayDate(record.date)}</td>
+            <td class="py-1.5 px-2 text-center font-mono font-bold text-blue-700 whitespace-nowrap">${(record.tokenNo && String(record.tokenNo).length <= 8) ? ('#' + record.tokenNo) : ('#' + record.id)}</td>
             <td class="py-1.5 px-2 text-slate-900 font-semibold">
               ${record.service || 'Counter Cyber Service'}
               ${buildTrackingLine(record)}
             </td>
-            <td class="py-1.5 px-2 text-center font-bold">${record.qty || 1}</td>
-            <td class="py-1.5 px-2 text-right font-mono">₹${record.rate || record.actual}</td>
-            <td class="py-1.5 px-2 text-right font-mono font-bold">₹${record.actual || record.gross}</td>
+            <td class="py-1.5 px-2 text-right font-mono font-bold text-slate-900 whitespace-nowrap">₹${pay}</td>
+            <td class="py-1.5 px-2 text-right font-mono ${disc > 0 ? 'text-emerald-700 font-bold' : 'text-slate-400'} whitespace-nowrap">${disc > 0 ? '−₹' + disc : '₹0'}</td>
           </tr>
         `;
       }
@@ -9289,20 +9308,24 @@
 
       if (isModernBlue) {
         const mbRows = (Array.isArray(record.items) && record.items.length > 0)
-          ? record.items.map(it => `
+          ? record.items.map(it => {
+              const disc = fmtItemDisc(it);
+              const pay = fmtItemPay(it);
+              return `
               <tr class="border-b border-slate-300">
-                <td class="py-1.5 px-2 text-center font-semibold text-slate-600 border-r border-slate-200">${it.sr}</td>
+                <td class="py-1.5 px-2 text-slate-600 font-mono border-r border-slate-200 whitespace-nowrap">${fmtItemDate(it)}</td>
+                <td class="py-1.5 px-2 text-center font-mono font-bold text-sky-700 border-r border-slate-200 whitespace-nowrap">${fmtItemToken(it)}</td>
                 <td class="py-1.5 px-2 font-semibold text-slate-900 border-r border-slate-200">${it.desc}${buildTrackingLine(it)}</td>
-                <td class="py-1.5 px-2 text-right font-mono border-r border-slate-200">₹${it.rate}</td>
-                <td class="py-1.5 px-2 text-center font-bold border-r border-slate-200">${it.qty}</td>
-                <td class="py-1.5 px-2 text-right font-mono font-bold text-slate-900">₹${it.amount}</td>
-              </tr>`).join('')
+                <td class="py-1.5 px-2 text-right font-mono font-bold text-slate-900 border-r border-slate-200 whitespace-nowrap">₹${pay}</td>
+                <td class="py-1.5 px-2 text-right font-mono ${disc > 0 ? 'text-emerald-700 font-bold' : 'text-slate-400'} whitespace-nowrap">${disc > 0 ? '−₹' + disc : '₹0'}</td>
+              </tr>`;
+            }).join('')
           : `<tr class="border-b border-slate-300">
-                <td class="py-1.5 px-2 text-center font-semibold text-slate-600 border-r border-slate-200">1</td>
+                <td class="py-1.5 px-2 text-slate-600 font-mono border-r border-slate-200 whitespace-nowrap">${formatDisplayDate(record.date)}</td>
+                <td class="py-1.5 px-2 text-center font-mono font-bold text-sky-700 border-r border-slate-200 whitespace-nowrap">${(record.tokenNo && String(record.tokenNo).length <= 8) ? ('#' + record.tokenNo) : ('#' + record.id)}</td>
                 <td class="py-1.5 px-2 font-semibold text-slate-900 border-r border-slate-200">${record.service || 'Counter Cyber Service'}${buildTrackingLine(record)}</td>
-                <td class="py-1.5 px-2 text-right font-mono border-r border-slate-200">₹${record.rate || record.actual}</td>
-                <td class="py-1.5 px-2 text-center font-bold border-r border-slate-200">${record.qty || 1}</td>
-                <td class="py-1.5 px-2 text-right font-mono font-bold text-slate-900">₹${record.actual || record.gross}</td>
+                <td class="py-1.5 px-2 text-right font-mono font-bold text-slate-900 border-r border-slate-200 whitespace-nowrap">₹${Number(record.paid !== undefined ? record.paid : (record.actual || record.gross || 0))}</td>
+                <td class="py-1.5 px-2 text-right font-mono ${Number(record.discount || 0) > 0 ? 'text-emerald-700 font-bold' : 'text-slate-400'} whitespace-nowrap">${Number(record.discount || 0) > 0 ? '−₹' + record.discount : '₹0'}</td>
               </tr>`;
         return `
           <div class="a5-invoice-card" id="a5InvoiceCard" style="display:flex;flex-direction:column;justify-content:space-between;">
@@ -9329,11 +9352,11 @@
               <table class="w-full text-[10.5px] border border-slate-300 mb-3">
                 <thead>
                   <tr class="bg-sky-500 text-white font-extrabold text-[10px]">
-                    <th class="py-1.5 px-2 text-center w-8 border-r border-sky-400">SL.</th>
-                    <th class="py-1.5 px-2 text-left border-r border-sky-400">ITEM DESCRIPTION</th>
-                    <th class="py-1.5 px-2 text-right w-16 border-r border-sky-400">PRICE</th>
-                    <th class="py-1.5 px-2 text-center w-10 border-r border-sky-400">QTY.</th>
-                    <th class="py-1.5 px-2 text-right w-20">TOTAL</th>
+                    <th class="py-1.5 px-2 text-left w-20 border-r border-sky-400">DATE</th>
+                    <th class="py-1.5 px-2 text-center w-16 border-r border-sky-400">TOKEN NO.</th>
+                    <th class="py-1.5 px-2 text-left border-r border-sky-400">DESCRIPTION</th>
+                    <th class="py-1.5 px-2 text-right w-20 border-r border-sky-400">PAYMENT</th>
+                    <th class="py-1.5 px-2 text-right w-16">DISCOUNT</th>
                   </tr>
                 </thead>
                 <tbody>${mbRows}</tbody>
@@ -9410,11 +9433,11 @@
             <table class="w-full text-left text-[10.5px] border border-slate-200">
               <thead class="bg-slate-900 text-white font-bold text-[10px]">
                 <tr>
-                  <th class="py-1 px-2 text-center w-8">#</th>
-                  <th class="py-1 px-2">Service / Particulars</th>
-                  <th class="py-1 px-2 text-center w-10">Qty</th>
-                  <th class="py-1 px-2 text-right w-16">Rate</th>
-                  <th class="py-1 px-2 text-right w-20">Amount</th>
+                  <th class="py-1 px-2 text-left w-20">Date</th>
+                  <th class="py-1 px-2 text-center w-16">Token No.</th>
+                  <th class="py-1 px-2 text-left">Description</th>
+                  <th class="py-1 px-2 text-right w-20">Payment</th>
+                  <th class="py-1 px-2 text-right w-16">Discount</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-100">
@@ -11083,14 +11106,19 @@
     function downloadJsonBackup() {
       appState.lastBackupDate = getTodayISO();
       saveAppState();
-      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(appState, null, 2));
+      const jsonText = JSON.stringify(appState, null, 2);
+      const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
+      const blobUrl = URL.createObjectURL(blob);
       const downloadAnchor = document.createElement('a');
-      downloadAnchor.setAttribute('href', dataStr);
+      downloadAnchor.setAttribute('href', blobUrl);
       downloadAnchor.setAttribute('download', `Shree_Maa_Rewa_Webcity_Backup_${getTodayISO()}.json`);
       document.body.appendChild(downloadAnchor);
       downloadAnchor.click();
       downloadAnchor.remove();
-      showToast('Full system backup downloaded successfully!', 'success');
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+      const bCount = (appState.dailySales || []).length;
+      const lCount = (appState.licRecords || []).length;
+      showToast(`Full system backup downloaded! (Bills: ${bCount}, LIC: ${lCount})`, 'success');
     }
 
     function handleRestoreBackup() {
@@ -11101,15 +11129,24 @@
         return;
       }
       const reader = new FileReader();
-      reader.onload = function(e) {
+      reader.onload = async function(e) {
         try {
           const parsed = JSON.parse(e.target.result);
-          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && (Array.isArray(parsed.dailySales) || Array.isArray(parsed.licRecords))) {
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && (Array.isArray(parsed.dailySales) || Array.isArray(parsed.licRecords) || Array.isArray(parsed.expenses) || Array.isArray(parsed.schoolBills))) {
             try { localStorage.setItem(STORAGE_KEY + '_before_restore', JSON.stringify(appState)); } catch (e4) {}
+            window.__smrwLoadedFromDefaultSeed = false;
             localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
             loadAppState();
+            saveAppState();
             renderAll();
-            showToast('All system records restored successfully!', 'success');
+            if (typeof renderSchoolBillingSection === 'function') renderSchoolBillingSection();
+            if (fileInput) fileInput.value = '';
+            const bCount = (appState.dailySales || []).length;
+            const lCount = (appState.licRecords || []).length;
+            showToast(`Restored! (Bills: ${bCount}, LIC: ${lCount}) — Cloud par sync ho raha hai...`, 'success');
+            if (typeof getActiveSessionPin === 'function' && getActiveSessionPin() && typeof pushLocalToCloud === 'function') {
+              await pushLocalToCloud(null, false);
+            }
           } else {
             showToast('Invalid backup file structure', 'error');
           }
@@ -11702,9 +11739,16 @@
       const ag = (appState.masterAgents || []).find(x => x.id === id);
       if (!ag) return;
 
-      ag.name = (document.getElementById('editMasterAgentName')?.value || '').trim();
+      const oldName = (ag.name || '').trim();
+      const newName = (document.getElementById('editMasterAgentName')?.value || '').trim();
+      ag.name = newName;
       ag.code = (document.getElementById('editMasterAgentCode')?.value || '').trim();
       ag.phone = (document.getElementById('editMasterAgentPhone')?.value || '').trim();
+      if (oldName && newName && oldName !== newName) {
+        (appState.licRecords || []).forEach(l => {
+          if ((l.agent || '').trim() === oldName) l.agent = newName;
+        });
+      }
 
       saveAppState();
       closeModal('editMasterAgentModal');
@@ -11816,38 +11860,37 @@
       }
       currentAgentTallyPolicies = list;
 
-      const getPolicyCash = l => l.mode === 'Split'
-        ? (Number(l.cashPaid) || 0)
-        : (Number(l.paid !== undefined ? l.paid : l.amount) || 0);
-      const targetCash = list.reduce((sum, l) => sum + getPolicyCash(l), 0);
-      currentAgentTallyTargetCash = targetCash;
-
-      // Compute Online / UPI amount for this agent on this date
+      // Compute ALL policies (Cash + Online + Split) for this agent on this date
       const allAgentDayRecords = (appState.licRecords || []).filter(l => {
         if ((l.agent || '').trim().toLowerCase() !== currentAgentTallyAgent.toLowerCase()) return false;
         if (currentAgentTallyDate && currentAgentTallyDate !== 'all' && l.date !== currentAgentTallyDate) return false;
         return true;
       });
+      const targetPremiumTotal = allAgentDayRecords.reduce((sum, l) => sum + (Number(l.amount) || 0), 0);
+      currentAgentTallyTargetCash = targetPremiumTotal;
       currentAgentTallyOnlineAmount = allAgentDayRecords.reduce((sum, l) => sum + getLicCashOnlineSplit(l).online, 0);
 
       document.getElementById('agentTallyModalTitle').textContent = `Agent Cash Tally - ${currentAgentTallyAgent}`;
       document.getElementById('agentTallyAgentName').textContent = currentAgentTallyAgent;
       document.getElementById('agentTallyDateDisplay').textContent = formatDisplayDate(currentAgentTallyDate);
-      document.getElementById('agentTallyPolicyCount').textContent = `${list.length} Cash Policies`;
-      document.getElementById('agentTallyTargetCash').textContent = `₹${targetCash.toLocaleString('en-IN')}`;
+      document.getElementById('agentTallyPolicyCount').textContent = `${allAgentDayRecords.length} Policies (${list.length} Cash)`;
+      document.getElementById('agentTallyTargetCash').textContent = `₹${targetPremiumTotal.toLocaleString('en-IN')}`;
 
-      // Populate policy list
+      // Populate policy list (all policies contributing to Expected Target Total Premium)
       const listEl = document.getElementById('agentTallyPoliciesList');
       if (listEl) {
-        if (list.length === 0) {
-          listEl.innerHTML = '<div class="p-3 text-center text-slate-400">No cash policies recorded for this agent on this date.</div>';
+        if (allAgentDayRecords.length === 0) {
+          listEl.innerHTML = '<div class="p-3 text-center text-slate-400">No policies recorded for this agent on this date.</div>';
         } else {
-          listEl.innerHTML = list.map(l => `
+          listEl.innerHTML = allAgentDayRecords.map(l => {
+            const sp = getLicCashOnlineSplit(l);
+            const modeTag = l.mode === 'Split' ? `Split (Cash ₹${sp.cash} + Online ₹${sp.online})` : (l.mode || 'Cash');
+            return `
             <div class="py-1 px-2 flex justify-between items-center text-xs">
-              <span><strong>#${l.policyNo}</strong> - ${l.customer}${l.mode === 'Split' ? ' <em class="text-[10px] text-blue-600">(Split Cash)</em>' : ''}</span>
-              <span class="font-mono font-bold text-emerald-700">₹${getPolicyCash(l)}</span>
-            </div>
-          `).join('');
+              <span><strong>#${l.policyNo}</strong> - ${l.customer} <em class="text-[10px] text-slate-500">(${modeTag})</em></span>
+              <span class="font-mono font-bold text-emerald-700">₹${Number(l.amount || 0).toLocaleString('en-IN')}</span>
+            </div>`;
+          }).join('');
         }
       }
 
@@ -11898,7 +11941,7 @@
       if (grandEl) grandEl.textContent = `₹${(netCash + onlAmt).toLocaleString('en-IN')}`;
 
       if (banner && matchText) {
-        const diff = netCash - target;
+        const diff = (netCash + onlAmt) - target;
         if (target > 0 && diff === 0) {
           banner.className = 'p-3.5 rounded-2xl border border-emerald-300 bg-emerald-50 text-xs flex items-center justify-between';
           matchText.className = 'font-black text-emerald-700';
@@ -14452,7 +14495,158 @@ renderSection7InvoiceShowcase();
       showToast('School Exam Bill .xls exported!', 'success');
     }
 
-  </script>
+  
+
+    // ================= 1-CLICK AGENT RENEWAL DATA SHARE =================
+    function openAgentRenewalShareModal(preAgent = '', preDate = '') {
+      const sel = document.getElementById('renewalShareAgentSelect');
+      const dateInp = document.getElementById('renewalShareDateInput');
+      if (sel) {
+        const names = Array.from(new Set([
+          ...(appState.masterAgents || []).map(a => a.name),
+          ...(appState.licRecords || []).map(l => l.agent)
+        ].filter(Boolean))).sort((a, b) => a.localeCompare(b));
+        sel.innerHTML = names.map(n => `<option value="${n.replace(/"/g, '&quot;')}">${n}</option>`).join('');
+        if (preAgent) sel.value = preAgent;
+      }
+      if (dateInp) dateInp.value = preDate || getTodayISO();
+      renderAgentRenewalSharePreview();
+      openModal('agentRenewalShareModal');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function getAgentRenewalShareContext() {
+      const agent = document.getElementById('renewalShareAgentSelect')?.value || '';
+      const date = document.getElementById('renewalShareDateInput')?.value || '';
+      const agObj = (appState.masterAgents || []).find(a => (a.name || '').trim().toLowerCase() === agent.trim().toLowerCase()) || {};
+      const recs = (appState.licRecords || []).filter(l => {
+        if ((l.agent || '').trim().toLowerCase() !== agent.trim().toLowerCase()) return false;
+        if (date && l.date !== date) return false;
+        return true;
+      });
+      let totPrem = 0, totCash = 0, totOnline = 0;
+      recs.forEach(l => {
+        totPrem += Number(l.amount || 0);
+        const sp = getLicCashOnlineSplit(l);
+        totCash += sp.cash;
+        totOnline += sp.online;
+      });
+      const tallyKey = date ? `${agent.trim()}_${date}` : '';
+      const tally = (tallyKey && appState.agentCashTallies && appState.agentCashTallies[tallyKey]) || null;
+      return { agent, date, agObj, recs, totPrem, totCash, totOnline, tally };
+    }
+
+    function formatDenomBreakdown(denomObj) {
+      if (!denomObj) return '';
+      const order = ['500', '200', '100', '50', '20', '10', '5', '2', '1'];
+      const parts = [];
+      order.forEach(k => {
+        const cnt = Number(denomObj[k] || 0);
+        if (cnt > 0) parts.push(`₹${k}×${cnt}`);
+      });
+      return parts.join(', ');
+    }
+
+    function renderAgentRenewalSharePreview() {
+      const tbody = document.getElementById('renewalShareTableBody');
+      const denomBox = document.getElementById('renewalShareDenomBox');
+      const ctx = getAgentRenewalShareContext();
+      if (tbody) {
+        if (ctx.recs.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center text-slate-400">Is agent aur date ke liye koi renewal policy nahi mili.</td></tr>';
+        } else {
+          tbody.innerHTML = ctx.recs.map((l, i) => {
+            const sp = getLicCashOnlineSplit(l);
+            const modeStr = l.mode === 'Split'
+              ? `Split (Cash ₹${sp.cash} + Online ₹${sp.online})`
+              : (l.mode || 'Cash');
+            return `<tr class="hover:bg-slate-50">
+              <td class="p-2.5 font-mono text-slate-400">${i + 1}</td>
+              <td class="p-2.5 font-bold text-slate-800">${l.customer || '-'}</td>
+              <td class="p-2.5 font-mono text-cyan-800">${l.policyNo || '-'}</td>
+              <td class="p-2.5 text-right font-mono font-bold">₹${Number(l.amount || 0).toLocaleString('en-IN')}</td>
+              <td class="p-2.5 font-semibold">${modeStr}</td>
+            </tr>`;
+          }).join('');
+        }
+      }
+      if (denomBox) {
+        const recStr = ctx.tally ? formatDenomBreakdown(ctx.tally.recDenom) : '';
+        const retStr = ctx.tally ? formatDenomBreakdown(ctx.tally.retDenom) : '';
+        denomBox.innerHTML = `
+          <div class="flex flex-wrap justify-between gap-2 font-bold mb-1">
+            <span>Total Policies: ${ctx.recs.length}</span>
+            <span>Total Premium: ₹${ctx.totPrem.toLocaleString('en-IN')}</span>
+            <span>Online: ₹${ctx.totOnline.toLocaleString('en-IN')} | Cash: ₹${ctx.totCash.toLocaleString('en-IN')}</span>
+          </div>
+          <div class="text-[11px] text-emerald-800">
+            <strong>Cash Denomination:</strong> ${recStr ? `Received: ${recStr}${retStr ? ' | Returned: ' + retStr : ''} (Net Cash: ₹${Number(ctx.tally.netCash || 0).toLocaleString('en-IN')})` : 'Abhi denomination save nahi hai (Cash Tally se fill kar sakte hain).'}
+          </div>`;
+      }
+    }
+
+    function buildAgentRenewalShareMessage() {
+      const ctx = getAgentRenewalShareContext();
+      const p = appState.profile || {};
+      const dtLabel = ctx.date ? formatDisplayDate(ctx.date) : 'All Dates';
+      const lines = [
+        `*${p.shopName || 'Shree Maa Rewa Webcity'} — LIC Renewal Report*`,
+        `Agent: *${ctx.agent}*${ctx.agObj.code ? ' (Code: ' + ctx.agObj.code + ')' : ''}`,
+        `Date: ${dtLabel}`,
+        `-----------------------------`
+      ];
+      ctx.recs.forEach((l, i) => {
+        const sp = getLicCashOnlineSplit(l);
+        const modeTxt = l.mode === 'Split' ? `Split (Cash ₹${sp.cash} + Online ₹${sp.online})` : (l.mode || 'Cash');
+        lines.push(`${i + 1}. *${l.customer}* | Policy: \`${l.policyNo}\` | ₹${Number(l.amount || 0).toLocaleString('en-IN')} | ${modeTxt}`);
+      });
+      lines.push(`-----------------------------`);
+      lines.push(`Total Policies: *${ctx.recs.length}*`);
+      lines.push(`Total Premium: *₹${ctx.totPrem.toLocaleString('en-IN')}*`);
+      lines.push(`Online: ₹${ctx.totOnline.toLocaleString('en-IN')} | Cash (Offline): ₹${ctx.totCash.toLocaleString('en-IN')}`);
+      if (ctx.tally) {
+        const recStr = formatDenomBreakdown(ctx.tally.recDenom);
+        const retStr = formatDenomBreakdown(ctx.tally.retDenom);
+        if (recStr) lines.push(`Cash Denomination (Rec): ${recStr}`);
+        if (retStr) lines.push(`Cash Returned: ${retStr}`);
+        lines.push(`Net Cash Tally: ₹${Number(ctx.tally.netCash || 0).toLocaleString('en-IN')}`);
+      }
+      return lines.join('\n');
+    }
+
+    function copyAgentRenewalShareText() {
+      const txt = buildAgentRenewalShareMessage();
+      navigator.clipboard.writeText(txt).then(() => {
+        showToast('Agent renewal data copied!', 'success');
+      }).catch(() => {
+        showToast('Copy failed', 'error');
+      });
+    }
+
+    function sendAgentRenewalWhatsApp() {
+      const ctx = getAgentRenewalShareContext();
+      if (ctx.recs.length === 0) {
+        showToast('Send karne ke liye kam se kam 1 policy honi chahiye.', 'warning');
+        return;
+      }
+      const msg = encodeURIComponent(buildAgentRenewalShareMessage());
+      const rawPhone = String(ctx.agObj.phone || '').replace(/[^0-9]/g, '').slice(-10);
+      const url = rawPhone.length === 10
+        ? `https://wa.me/91${rawPhone}?text=${msg}`
+        : `https://wa.me/?text=${msg}`;
+      window.open(url, '_blank');
+    }
+
+    function openCashTallyFromRenewalShare() {
+      const agent = document.getElementById('renewalShareAgentSelect')?.value || '';
+      const date = document.getElementById('renewalShareDateInput')?.value || getTodayISO();
+      closeModal('agentRenewalShareModal');
+      if (typeof openAgentCashTallyModal === 'function') {
+        openAgentCashTallyAudit(agent, date);
+      }
+    }
+
+</script>
 
   <!-- School Billing -> Save to Daily Billing & Cut Stock Modal -->
   <div id="sbSaveBillingModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
@@ -14492,6 +14686,76 @@ renderSection7InvoiceShowcase();
       <div class="flex items-center justify-end gap-2 pt-2 border-t">
         <button type="button" onclick="closeModal('sbSaveBillingModal')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold text-xs">Cancel</button>
         <button type="button" onclick="confirmSaveSchoolToDailyBilling()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-black text-xs shadow-sm">✅ Save &amp; Cut Stock</button>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- ================= AGENT RENEWAL DATA SHARE MODAL ================= -->
+  <div id="agentRenewalShareModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center space-x-2.5">
+          <div class="p-2 bg-violet-100 text-violet-700 rounded-xl">
+            <i data-lucide="send" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">1-Click Agent Renewal Data</h3>
+            <p class="text-xs text-slate-500">Customer Name, Policy No., Premium, Online/Offline Mode & Cash Denomination</p>
+          </div>
+        </div>
+        <button onclick="closeModal('agentRenewalShareModal')" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">Select LIC Agent</label>
+          <select id="renewalShareAgentSelect" onchange="renderAgentRenewalSharePreview()" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800"></select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">Renewal Date (Blank = All Dates)</label>
+          <div class="flex gap-1.5">
+            <input type="date" id="renewalShareDateInput" onchange="renderAgentRenewalSharePreview()" class="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-mono text-slate-800">
+            <button type="button" onclick="document.getElementById('renewalShareDateInput').value=getTodayISO();renderAgentRenewalSharePreview();" class="px-2.5 py-2 bg-blue-50 text-blue-700 rounded-xl font-bold">Today</button>
+            <button type="button" onclick="document.getElementById('renewalShareDateInput').value='';renderAgentRenewalSharePreview();" class="px-2.5 py-2 bg-slate-100 text-slate-700 rounded-xl font-bold">All</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="border border-slate-200 rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto max-h-56">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-600 font-bold border-b">
+              <tr>
+                <th class="p-2.5">#</th>
+                <th class="p-2.5">Customer Name</th>
+                <th class="p-2.5">Policy No.</th>
+                <th class="p-2.5 text-right">Premium</th>
+                <th class="p-2.5">Payment Mode</th>
+              </tr>
+            </thead>
+            <tbody id="renewalShareTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="renewalShareDenomBox" class="p-3 bg-emerald-50 border border-emerald-200 rounded-2xl text-xs text-emerald-900"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+        <button type="button" onclick="openCashTallyFromRenewalShare()" class="px-3.5 py-2 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-xl text-xs font-bold">
+          💵 Edit Cash Denomination
+        </button>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="copyAgentRenewalShareText()" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold">
+            📋 Copy Data
+          </button>
+          <button type="button" onclick="sendAgentRenewalWhatsApp()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black shadow-sm">
+            📱 Send 1-Click WhatsApp
+          </button>
+        </div>
       </div>
     </div>
   </div>
