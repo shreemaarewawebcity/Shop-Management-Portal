@@ -5411,6 +5411,7 @@
       }
 
       if (!appState || typeof appState !== 'object') {
+        window.__smrwLoadedFromDefaultSeed = true;
         appState = JSON.parse(JSON.stringify(defaultData));
         if (window.__SMRW_BAKED_MASTER__) {
           const bm = window.__SMRW_BAKED_MASTER__;
@@ -5673,6 +5674,7 @@
 
     function saveAppState() {
       try {
+        window.__smrwLoadedFromDefaultSeed = false;
         syncAgentTallies();
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
         localStorage.setItem('smrw_last_updated_at', String(Date.now()));
@@ -12469,17 +12471,24 @@ renderSection7InvoiceShowcase();
 
     function refreshAllPortalViews() {
       try {
-        if (typeof populateCustomerDatalist === 'function') populateCustomerDatalist();
-        if (typeof renderDashboard === 'function') renderDashboard();
-        if (typeof renderPortalGrid === 'function') renderPortalGrid();
-        if (typeof renderDailyTable === 'function') renderDailyTable();
-        if (typeof renderExpenseSection === 'function') renderExpenseSection();
-        if (typeof renderLicSection === 'function') renderLicSection();
-        if (typeof renderInventorySection === 'function') renderInventorySection();
-        if (typeof renderMasterAgentsTable === 'function') renderMasterAgentsTable();
-        if (typeof renderMasterServicesTable === 'function') renderMasterServicesTable();
+        if (typeof renderAll === 'function') {
+          renderAll();
+        } else {
+          if (typeof populateCustomerDatalist === 'function') populateCustomerDatalist();
+          if (typeof renderDashboard === 'function') renderDashboard();
+          if (typeof renderPortalsSection === 'function') renderPortalsSection();
+          if (typeof renderDailyTable === 'function') renderDailyTable();
+          if (typeof renderExpenseSection === 'function') renderExpenseSection();
+          if (typeof renderLicSection === 'function') renderLicSection();
+          if (typeof renderInventorySection === 'function') renderInventorySection();
+          if (typeof renderMasterAgentsTable === 'function') renderMasterAgentsTable();
+          if (typeof renderMasterServicesTable === 'function') renderMasterServicesTable();
+          if (typeof renderCustomerKhataDirectory === 'function') renderCustomerKhataDirectory();
+          if (typeof updateSidebarDrawerWidgets === 'function') updateSidebarDrawerWidgets();
+        }
+        if (typeof renderSchoolBillingSection === 'function') renderSchoolBillingSection();
         if (typeof renderPhoneDirectory === 'function') renderPhoneDirectory();
-        if (typeof renderKhataCustomers === 'function') renderKhataCustomers();
+        if (window.lucide) window.lucide.createIcons();
       } catch (e) {
         console.warn('Partial view refresh error:', e);
       }
@@ -12488,6 +12497,8 @@ renderSection7InvoiceShowcase();
     async function cloudPost(payload) {
       const resp = await fetch(getCloudSyncUrl(), {
         method: 'POST',
+        cache: 'no-store',
+        redirect: 'follow',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       });
@@ -12497,17 +12508,28 @@ renderSection7InvoiceShowcase();
 
     async function pushLocalToCloud(pinOverride, silent = false) {
       const pin = pinOverride || getActiveSessionPin();
-      if (!pin) return false;
+      if (!pin) {
+        if (!silent) {
+          showToast('🔒 Cloud Sync ke liye pehle Secret PIN (1234) se unlock karein.', 'error');
+          if (typeof lockPortalNow === 'function') lockPortalNow();
+        }
+        return false;
+      }
       if (isCloudSyncing) return false;
       isCloudSyncing = true;
       setCloudStatusUI('syncing', 'Syncing...');
       try {
-        const updatedAt = Number(localStorage.getItem('smrw_last_updated_at') || Date.now());
+        const updatedAt = !silent ? Date.now() : Number(localStorage.getItem('smrw_last_updated_at') || Date.now());
         const res = await cloudPost({ action: 'save', pin: pin, updatedAt: updatedAt, data: appState });
         if (res && res.ok) {
+          window.__smrwLoadedFromDefaultSeed = false;
           localStorage.setItem('smrw_last_updated_at', String(res.updatedAt || updatedAt));
           setCloudStatusUI('ok', 'Cloud Synced');
-          if (!silent) showToast('☁️ Data Google Drive Cloud par save ho gaya!', 'success');
+          if (!silent) {
+            const bCount = (appState.dailySales || []).length;
+            const lCount = (appState.licRecords || []).length;
+            showToast(`☁️ Cloud par save ho gaya! (Bills: ${bCount}, LIC: ${lCount})`, 'success');
+          }
           return true;
         } else {
           setCloudStatusUI('error', 'Sync Error');
@@ -12533,7 +12555,8 @@ renderSection7InvoiceShowcase();
     async function pullCloudToLocal(pinOverride, silent = false) {
       const pin = pinOverride || getActiveSessionPin();
       if (!pin) {
-        lockPortalNow();
+        if (!silent) showToast('🔒 Cloud se load karne ke liye Secret PIN (1234) daalein.', 'error');
+        if (typeof lockPortalNow === 'function') lockPortalNow();
         return false;
       }
       setCloudStatusUI('syncing', 'Loading...');
@@ -12545,13 +12568,18 @@ renderSection7InvoiceShowcase();
           return false;
         }
         if (res.found && res.data && typeof res.data === 'object') {
+          window.__smrwLoadedFromDefaultSeed = false;
           appState = res.data;
           if (typeof migrateAppState === 'function') migrateAppState();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
           localStorage.setItem('smrw_last_updated_at', String(res.updatedAt || Date.now()));
           refreshAllPortalViews();
           setCloudStatusUI('ok', 'Cloud Synced');
-          if (!silent) showToast('☁️ Latest data Cloud se load ho gaya!', 'success');
+          if (!silent) {
+            const bCount = (appState.dailySales || []).length;
+            const lCount = (appState.licRecords || []).length;
+            showToast(`☁️ Cloud se latest data load ho gaya! (Bills: ${bCount}, LIC: ${lCount})`, 'success');
+          }
           return true;
         } else {
           setCloudStatusUI('ok', 'Cloud Empty');
@@ -12633,15 +12661,16 @@ renderSection7InvoiceShowcase();
         const cloudTs = Number(res.updatedAt || 0);
         const localHasData = ((appState.dailySales && appState.dailySales.length > 0) || (appState.licRecords && appState.licRecords.length > 0));
 
-        if (res.found && res.data && (cloudTs > localTs || !localHasData)) {
+        if (res.found && res.data && (cloudTs > localTs || window.__smrwLoadedFromDefaultSeed || !localHasData)) {
+          window.__smrwLoadedFromDefaultSeed = false;
           appState = res.data;
           if (typeof migrateAppState === 'function') migrateAppState();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
           localStorage.setItem('smrw_last_updated_at', String(cloudTs || Date.now()));
           refreshAllPortalViews();
           setCloudStatusUI('ok', 'Cloud Synced');
-          if (!isAuto) showToast('🔓 Unlocked & Cloud se latest data load ho gaya!', 'success');
-        } else if (!res.found || localTs > cloudTs) {
+          if (!isAuto) showToast(`🔓 Unlocked & Cloud se data load ho gaya! (Bills: ${(appState.dailySales||[]).length}, LIC: ${(appState.licRecords||[]).length})`, 'success');
+        } else if (!window.__smrwLoadedFromDefaultSeed && (!res.found || localTs > cloudTs)) {
           if (overlay) overlay.classList.add('hidden');
           await pushLocalToCloud(pin, true);
           if (!isAuto) showToast('🔓 Unlocked & Local data Cloud par sync ho gaya!', 'success');
