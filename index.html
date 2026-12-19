@@ -183,7 +183,115 @@
         color: #ffffff !important;
       }
     }
-</style>
+
+    /* ================= MULTI-COLOR 3D MOBILE APP INTERFACE ================= */
+    /* 3D Tactile Push Buttons */
+    #section-dashboard .grid.grid-cols-2.sm\:grid-cols-3 button,
+    .btn-3d {
+      position: relative;
+      border-top: 1px solid rgba(255,255,255,0.45) !important;
+      border-left: 1px solid rgba(255,255,255,0.25) !important;
+      border-right: 1px solid rgba(255,255,255,0.2) !important;
+      border-bottom: 0 !important;
+      box-shadow: 0 5px 0 rgba(15, 23, 42, 0.35), 0 10px 18px -4px rgba(15, 23, 42, 0.28) !important;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease !important;
+      transform: translateY(0);
+    }
+    #section-dashboard .grid.grid-cols-2.sm\:grid-cols-3 button:hover,
+    .btn-3d:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px) !important;
+      box-shadow: 0 7px 0 rgba(15, 23, 42, 0.35), 0 14px 24px -6px rgba(15, 23, 42, 0.32) !important;
+    }
+    #section-dashboard .grid.grid-cols-2.sm\:grid-cols-3 button:active,
+    .btn-3d:active {
+      transform: translateY(4px) !important;
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.35), 0 3px 6px rgba(15, 23, 42, 0.22) !important;
+    }
+
+    /* Vibrant 3D color variants */
+    .btn-3d-blue { background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%) !important; color: #fff !important; box-shadow: 0 5px 0 #1d4ed8, 0 10px 18px -4px rgba(37,99,235,0.45) !important; }
+    .btn-3d-emerald { background: linear-gradient(180deg, #10b981 0%, #059669 100%) !important; color: #fff !important; box-shadow: 0 5px 0 #047857, 0 10px 18px -4px rgba(5,150,105,0.45) !important; }
+    .btn-3d-cyan { background: linear-gradient(180deg, #06b6d4 0%, #0891b2 100%) !important; color: #fff !important; box-shadow: 0 5px 0 #0e7490, 0 10px 18px -4px rgba(8,145,178,0.45) !important; }
+    .btn-3d-amber { background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%) !important; color: #0f172a !important; box-shadow: 0 5px 0 #b45309, 0 10px 18px -4px rgba(245,158,11,0.45) !important; }
+    .btn-3d-violet { background: linear-gradient(180deg, #8b5cf6 0%, #7c3aed 100%) !important; color: #fff !important; box-shadow: 0 5px 0 #5b21b6, 0 10px 18px -4px rgba(124,58,237,0.45) !important; }
+    .btn-3d-rose { background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%) !important; color: #fff !important; box-shadow: 0 5px 0 #be123c, 0 10px 18px -4px rgba(225,29,72,0.45) !important; }
+    .btn-3d-indigo { background: linear-gradient(180deg, #6366f1 0%, #4f46e5 100%) !important; color: #fff !important; box-shadow: 0 5px 0 #3730a3, 0 10px 18px -4px rgba(79,70,229,0.45) !important; }
+    .btn-3d-orange { background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%) !important; color: #fff !important; box-shadow: 0 5px 0 #c2410c, 0 10px 18px -4px rgba(234,88,12,0.5) !important; }
+
+    /* Elevated Multi-Color KPI & Content Cards */
+    #section-dashboard .bg-white.rounded-2xl,
+    #section-dashboard .bg-white.rounded-3xl {
+      border-radius: 1.35rem !important;
+      box-shadow: 0 6px 0 rgba(203, 213, 225, 0.55), 0 12px 24px -8px rgba(15, 23, 42, 0.12) !important;
+      border: 1px solid rgba(226, 232, 240, 0.95) !important;
+      transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+    }
+    #section-dashboard .bg-white.rounded-2xl:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 rgba(148, 163, 184, 0.4), 0 16px 28px -8px rgba(15, 23, 42, 0.16) !important;
+    }
+
+    /* Multi-color 3D Quick Action Buttons inside Hero */
+    #section-dashboard .grid.grid-cols-2.sm\:grid-cols-3 button:nth-child(1) { background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%) !important; box-shadow: 0 5px 0 #1e3a8a, 0 10px 20px rgba(37,99,235,0.4) !important; }
+    #section-dashboard .grid.grid-cols-2.sm\:grid-cols-3 button:nth-child(2) { background: linear-gradient(180deg, #06b6d4 0%, #0e7490 100%) !important; box-shadow: 0 5px 0 #164e63, 0 10px 20px rgba(6,182,212,0.4) !important; }
+    #section-dashboard .grid.grid-cols-2.sm\:grid-cols-3 button:nth-child(3) { background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%) !important; box-shadow: 0 5px 0 #92400e, 0 10px 20px rgba(245,158,11,0.4) !important; }
+    #section-dashboard .grid.grid-cols-2.sm\:grid-cols-3 button:nth-child(4) { background: linear-gradient(180deg, #f43f5e 0%, #be123c 100%) !important; box-shadow: 0 5px 0 #881337, 0 10px 20px rgba(244,63,94,0.4) !important; }
+    #section-dashboard .grid.grid-cols-2.sm\:grid-cols-3 button:nth-child(5) { background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%) !important; box-shadow: 0 5px 0 #4c1d95, 0 10px 20px rgba(139,92,246,0.4) !important; }
+    #section-dashboard .grid.grid-cols-2.sm\:grid-cols-3 button:nth-child(6) { background: linear-gradient(180deg, #10b981 0%, #047857 100%) !important; box-shadow: 0 5px 0 #064e3b, 0 10px 20px rgba(16,185,129,0.4) !important; }
+    #section-dashboard .grid.grid-cols-2.sm\:grid-cols-3 button:nth-child(7) { background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%) !important; box-shadow: 0 5px 0 #9a3412, 0 10px 20px rgba(249,115,22,0.4) !important; }
+
+    /* Mobile App Floating Bottom Dock & Sheets */
+    @media (max-width: 767px) {
+      body {
+        background: linear-gradient(180deg, #eef2ff 0%, #f0f9ff 38%, #f8fafc 100%) !important;
+      }
+      main {
+        padding-bottom: 96px !important;
+      }
+      header {
+        background: linear-gradient(90deg, #0f172a 0%, #1e1b4b 60%, #0c4a6e 100%) !important;
+        border-bottom: 1px solid rgba(148,163,184,0.25) !important;
+        color: #fff !important;
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+      }
+      header #openSidebarBtn {
+        background: rgba(255,255,255,0.14) !important;
+        color: #fff !important;
+        border: 1px solid rgba(255,255,255,0.25) !important;
+      }
+      .mobile-app-dock {
+        box-shadow: 0 -6px 28px rgba(15,23,42,0.22), 0 4px 12px rgba(15,23,42,0.18);
+      }
+      .mobile-dock-tab.active-tab .dock-pill {
+        transform: translateY(-3px) scale(1.06);
+        box-shadow: 0 4px 0 rgba(15,23,42,0.28), 0 8px 14px rgba(15,23,42,0.25);
+      }
+      .mobile-dock-fab {
+        background: linear-gradient(135deg, #f97316 0%, #ec4899 55%, #8b5cf6 100%);
+        box-shadow: 0 6px 0 #9d174d, 0 14px 24px rgba(236,72,153,0.5);
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+      }
+      .mobile-dock-fab:active {
+        transform: translateY(4px) scale(0.96);
+        box-shadow: 0 2px 0 #9d174d, 0 6px 12px rgba(236,72,153,0.4);
+      }
+      .app-launcher-tile {
+        border-radius: 1.2rem;
+        box-shadow: 0 5px 0 rgba(15,23,42,0.22), 0 10px 18px -6px rgba(15,23,42,0.2);
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+      }
+      .app-launcher-tile:active {
+        transform: translateY(4px);
+        box-shadow: 0 1px 0 rgba(15,23,42,0.22);
+      }
+    }
+    .mobile-sheet-backdrop {
+      backdrop-filter: blur(6px);
+    }
+
+  </style>
 </head>
 <body class="h-full font-sans text-slate-800 antialiased flex flex-col md:flex-row bg-slate-50 selection:bg-blue-600 selection:text-white">
   <!-- ================= PIN LOCK & CLOUD SYNC OVERLAY ================= -->
@@ -316,11 +424,12 @@
         <span id="navInventoryBadge" class="text-[10px] bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded-full font-bold">Stock</span>
       </button>
 
-      <button onclick="navigateTo('backup')" id="nav-backup" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
+      <button onclick="navigateTo('resumemaker')" id="nav-resumemaker" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
         <div class="flex items-center space-x-3">
-          <i data-lucide="hard-drive-download" class="w-4 h-4 text-teal-400"></i>
-          <span>9. Backup & Restore</span>
+          <i data-lucide="file-user" class="w-4 h-4 text-violet-400"></i>
+          <span>9. Resume Maker</span>
         </div>
+        <span class="text-[10px] bg-violet-500/20 text-violet-300 px-1.5 py-0.5 rounded-full font-bold">₹50 • A4</span>
       </button>
 
       <button onclick="navigateTo('photostudio')" id="nav-photostudio" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
@@ -337,6 +446,13 @@
           <span>11. School / Exam Billing</span>
         </div>
         <span class="text-[10px] bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded-full font-bold">A4 Land.</span>
+      </button>
+
+      <button onclick="navigateTo('backup')" id="nav-backup" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
+        <div class="flex items-center space-x-3">
+          <i data-lucide="hard-drive-download" class="w-4 h-4 text-teal-400"></i>
+          <span>12. Backup & Restore</span>
+        </div>
       </button>
     </nav>
 
@@ -2112,7 +2228,150 @@
       </section>
 
       <!-- ================= SECTION 8: SETTINGS, BACKUP & RESTORE ================= -->
-      <section id="section-backup" class="space-y-6 hidden">
+      
+      <!-- ================= SECTION 9: A4 RESUME MAKER (₹50) ================= -->
+      <section id="section-resumemaker" class="space-y-6 hidden">
+        <!-- Hero Banner -->
+        <div class="bg-gradient-to-r from-violet-950 via-indigo-950 to-slate-900 text-white p-6 rounded-3xl shadow-lg border border-violet-700/60 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center space-x-2 text-violet-300 text-xs font-bold uppercase mb-1">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+              <span>Instant A4 Resume / CV Builder • Default Rate ₹50</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black text-white">9. A4 Resume Maker</h2>
+            <p class="text-xs sm:text-sm text-violet-200 mt-1">Details daaliye, template chuniye aur 2 minute me ready-to-print A4 Resume PDF banayein.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="saveResumeDraft()" class="btn-3d btn-3d-cyan px-3.5 py-2 rounded-2xl text-xs font-black">💾 Save Draft</button>
+            <button type="button" onclick="saveResumeToDailyBilling()" class="btn-3d btn-3d-emerald px-3.5 py-2 rounded-2xl text-xs font-black">💰 Save ₹<span id="rmFeeBtnLabel">50</span> to Billing</button>
+            <button type="button" onclick="printResumeA4()" class="btn-3d btn-3d-amber px-4 py-2 rounded-2xl text-xs font-black">🖨️ Print / Save PDF</button>
+            <button type="button" onclick="resetResumeForm()" class="btn-3d btn-3d-rose px-3.5 py-2 rounded-2xl text-xs font-black">🔄 New</button>
+          </div>
+        </div>
+
+        <!-- Split Screen: Left Form + Right Live A4 Preview -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+          <!-- LEFT: Editor Form -->
+          <div class="xl:col-span-5 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 space-y-4">
+            <!-- Template & Job Preset -->
+            <div class="space-y-2.5 pb-3 border-b border-slate-100">
+              <label class="block text-[11px] font-black uppercase text-slate-500">1. Template Chuniye</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" id="rmTplBtn-classic" onclick="setResumeTemplate('classic')" class="px-2.5 py-2 rounded-xl text-[11px] font-black border-2 border-violet-600 bg-violet-50 text-violet-800 transition">Classic Bio-Data</button>
+                <button type="button" id="rmTplBtn-modern" onclick="setResumeTemplate('modern')" class="px-2.5 py-2 rounded-xl text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-700 transition">Modern Blue</button>
+                <button type="button" id="rmTplBtn-ats" onclick="setResumeTemplate('ats')" class="px-2.5 py-2 rounded-xl text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-700 transition">Simple ATS</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 mb-1">Job Preset (Auto-Fill)</label>
+                  <select id="rmJobPreset" onchange="applyResumePreset(this.value)" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800">
+                    <option value="">-- Choose Role --</option>
+                    <option value="fresher">Fresher (General)</option>
+                    <option value="operator">Computer Operator / Cyber</option>
+                    <option value="office">Office Assistant</option>
+                    <option value="sales">Sales / Retail Executive</option>
+                    <option value="teacher">School Teacher</option>
+                    <option value="field">Field Staff / Driver</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 mb-1">Resume Charge (₹)</label>
+                  <input type="number" id="rmChargeInput" value="50" min="0" oninput="document.getElementById('rmFeeBtnLabel').textContent=this.value||0" class="w-full px-2.5 py-2 bg-emerald-50 border border-emerald-200 rounded-xl text-xs font-mono font-black text-emerald-800">
+                </div>
+              </div>
+              <!-- Saved Drafts Loader -->
+              <div class="flex items-center gap-2 pt-1">
+                <select id="rmSavedDraftSelect" class="flex-1 px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-[11px] font-semibold text-slate-700">
+                  <option value="">-- Load Saved Resume Draft --</option>
+                </select>
+                <button type="button" onclick="loadSelectedResumeDraft()" class="px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl text-[11px] font-bold">Load</button>
+                <button type="button" onclick="deleteSelectedResumeDraft()" class="px-2 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-xl text-[11px] font-bold" title="Delete Draft">🗑️</button>
+              </div>
+            </div>
+
+            <!-- Photo Toggle & Upload -->
+            <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs">
+              <label class="flex items-center gap-2 font-bold text-slate-700 cursor-pointer">
+                <input type="checkbox" id="rmShowPhoto" checked onchange="renderResumePreview()" class="w-4 h-4 accent-violet-600 rounded">
+                <span>Show Photo on Resume</span>
+              </label>
+              <div class="flex items-center gap-1.5">
+                <label class="px-2.5 py-1 bg-violet-600 hover:bg-violet-700 text-white rounded-lg text-[11px] font-bold cursor-pointer">
+                  📷 Upload Photo
+                  <input type="file" id="rmPhotoInput" accept="image/*" onchange="handleResumePhotoUpload(event)" class="hidden">
+                </label>
+                <button type="button" onclick="clearResumePhoto()" class="px-2 py-1 bg-white border border-slate-300 text-slate-600 rounded-lg text-[11px] font-bold">Clear</button>
+              </div>
+            </div>
+
+            <!-- Personal Details -->
+            <div class="space-y-2.5">
+              <label class="block text-[11px] font-black uppercase text-slate-500">2. Personal Details</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input type="text" id="rmFullName" oninput="renderResumePreview()" placeholder="Full Name *" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                <input type="text" id="rmTargetRole" oninput="renderResumePreview()" placeholder="Target Role (e.g. Computer Operator)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                <input type="tel" id="rmPhone" oninput="renderResumePreview()" placeholder="Mobile Number *" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono">
+                <input type="email" id="rmEmail" oninput="renderResumePreview()" placeholder="Email Address" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                <input type="text" id="rmDob" oninput="renderResumePreview()" placeholder="DOB (e.g. 15/08/2001)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                <input type="text" id="rmFatherName" oninput="renderResumePreview()" placeholder="Father's Name" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+              </div>
+              <input type="text" id="rmAddress" oninput="renderResumePreview()" placeholder="Full Address (City, District, State - PIN)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+              <input type="text" id="rmMarital" oninput="renderResumePreview()" placeholder="Marital Status / Nationality (e.g. Unmarried | Indian)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+            </div>
+
+            <!-- Career Objective -->
+            <div class="space-y-1.5">
+              <label class="block text-[11px] font-black uppercase text-slate-500">3. Career Objective</label>
+              <textarea id="rmObjective" rows="3" oninput="renderResumePreview()" placeholder="2-3 line career objective..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
+            </div>
+
+            <!-- Education Dynamic Rows -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="text-[11px] font-black uppercase text-slate-500">4. Education Qualification</label>
+                <button type="button" onclick="addResumeEduRow()" class="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg text-[11px] font-bold">+ Add Row</button>
+              </div>
+              <div id="rmEduRows" class="space-y-2"></div>
+            </div>
+
+            <!-- Work Experience Dynamic Rows -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="text-[11px] font-black uppercase text-slate-500">5. Work Experience (Optional)</label>
+                <button type="button" onclick="addResumeExpRow()" class="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg text-[11px] font-bold">+ Add Job</button>
+              </div>
+              <div id="rmExpRows" class="space-y-2"></div>
+            </div>
+
+            <!-- Skills, Certs, Languages -->
+            <div class="space-y-2.5">
+              <label class="block text-[11px] font-black uppercase text-slate-500">6. Skills, Certificates & Languages</label>
+              <input type="text" id="rmSkills" oninput="renderResumePreview()" placeholder="Skills (comma separated): MS Office, Typing, Internet..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+              <input type="text" id="rmCerts" oninput="renderResumePreview()" placeholder="Certificates (e.g. DCA, PGDCA, CPCT, Tally)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+              <input type="text" id="rmLanguages" oninput="renderResumePreview()" value="Hindi, English" placeholder="Languages Known" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+              <label class="flex items-center gap-2 text-xs font-bold text-slate-700 pt-1">
+                <input type="checkbox" id="rmShowDecl" checked onchange="renderResumePreview()" class="w-4 h-4 accent-violet-600 rounded">
+                <span>Include Declaration & Signature (Bottom)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- RIGHT: Live A4 Preview -->
+          <div class="xl:col-span-7 flex flex-col items-center">
+            <div class="w-full flex items-center justify-between mb-2 px-1 text-xs">
+              <span class="font-bold text-slate-600">Live A4 Preview (210mm × 297mm)</span>
+              <span class="text-[11px] font-semibold text-violet-700 bg-violet-50 border border-violet-200 px-2.5 py-0.5 rounded-full">Single-Page Print Ready</span>
+            </div>
+            <div class="w-full overflow-x-auto pb-4">
+              <div id="resumeA4Preview" class="bg-white shadow-2xl border border-slate-300 mx-auto" style="width:210mm; min-height:297mm; box-sizing:border-box;">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<section id="section-backup" class="space-y-6 hidden">
         <div class="bg-gradient-to-r from-teal-950 via-slate-900 to-indigo-950 text-white p-6 rounded-3xl shadow-lg border border-teal-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div class="flex items-center space-x-2 text-teal-300 text-xs font-bold uppercase mb-1">
@@ -2202,6 +2461,37 @@
               ☁️ Pull from Cloud
             </button>
           </div>
+        </div>
+
+
+        <!-- Change Secret PIN Card -->
+        <div class="bg-gradient-to-r from-indigo-50 via-violet-50 to-slate-50 rounded-3xl border border-indigo-200 shadow-xs p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-black text-indigo-950 flex items-center gap-2">
+                <span>🔐 Change Secret PIN (Cloud & Offline Lock)</span>
+              </h4>
+              <p class="text-xs text-slate-600 mt-0.5">Default <code>1234</code> ki jagah apna naya Secret PIN set karein. Naya Apps Script code lagane ke baad PIN yahin se seedha Cloud par bhi change ho jayega.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-end">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-600 mb-1">Current PIN</label>
+              <input type="password" id="changePinCurrent" placeholder="Purana PIN" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-mono font-bold">
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-600 mb-1">New PIN (min 4)</label>
+              <input type="password" id="changePinNew" placeholder="Naya PIN" class="w-full px-3 py-2 bg-white border border-indigo-300 rounded-xl text-xs font-mono font-bold">
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-600 mb-1">Confirm New PIN</label>
+              <input type="password" id="changePinConfirm" placeholder="Confirm Naya PIN" class="w-full px-3 py-2 bg-white border border-indigo-300 rounded-xl text-xs font-mono font-bold">
+            </div>
+            <button type="button" onclick="handleChangeSecretPin()" class="btn-3d btn-3d-indigo px-4 py-2 rounded-xl text-xs font-black whitespace-nowrap">
+              🔐 Update Secret PIN
+            </button>
+          </div>
+          <div id="changePinStatusMsg" class="hidden text-xs font-bold p-2.5 rounded-xl border"></div>
         </div>
 
         <!-- Sample Demo & Reset Card -->
@@ -3817,14 +4107,21 @@
         <span class="font-black" id="agentModalMatchText">Enter currency counts</span>
       </div>
 
-      <!-- Online Paid & Grand Total Strip -->
-      <div class="grid grid-cols-2 gap-2.5 text-xs">
+      <!-- Online Paid, Online Return & Grand Total Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
         <div class="p-3 rounded-2xl border border-blue-200 bg-blue-50/70 flex items-center justify-between">
           <span class="font-bold text-blue-800">Online / UPI Paid:</span>
           <b class="font-mono text-blue-700 text-sm" id="agentModalOnlineCash">₹0</b>
         </div>
+        <div class="p-2.5 rounded-2xl border border-rose-200 bg-rose-50/80 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-rose-800 whitespace-nowrap">Online Return (₹):</span>
+            <input type="number" id="ag_online_return" min="0" placeholder="0" oninput="recalcAgentModalTally()" class="w-20 px-2 py-0.5 bg-white border border-rose-300 rounded-lg text-right font-mono font-bold text-rose-700">
+          </div>
+          <input type="text" id="ag_online_return_note" placeholder="UTR / PhonePe / Note (optional)" class="w-full px-2 py-0.5 bg-white border border-rose-200 rounded-lg text-[10px] text-slate-700">
+        </div>
         <div class="p-3 rounded-2xl border border-slate-300 bg-slate-900 text-white flex items-center justify-between">
-          <span class="font-bold text-slate-200">Total (Cash + Online):</span>
+          <span class="font-bold text-slate-200">Net Total:</span>
           <b class="font-mono text-emerald-400 text-sm" id="agentModalGrandTotal">₹0</b>
         </div>
       </div>
@@ -5710,7 +6007,7 @@
 
     // Seamless Section Navigation
     function navigateTo(sectionId) {
-      const sections = ['dashboard', 'portal', 'daily', 'expense', 'lic', 'master', 'profile', 'inventory', 'backup', 'photostudio', 'schoolbill'];
+      const sections = ['dashboard', 'portal', 'daily', 'expense', 'lic', 'master', 'profile', 'inventory', 'resumemaker', 'photostudio', 'schoolbill', 'backup'];
       sections.forEach(s => {
         const secEl = document.getElementById('section-' + s);
         const navEl = document.getElementById('nav-' + s);
@@ -5749,6 +6046,8 @@
         renderPhotoStudioQueue();
         renderSavedPhotoBank();
         renderPhotoSheetPreview();
+      } else if (sectionId === 'resumemaker') {
+        if (typeof initResumeMaker === 'function') initResumeMaker();
       } else if (sectionId === 'schoolbill') {
         initSchoolBillingSection();
       }
@@ -6161,7 +6460,8 @@
       }
       const select = document.getElementById('selectService');
       const serviceName = select.selectedOptions[0]?.textContent.split(' (₹')[0] || 'Custom Counter Service';
-      const tokenNo = Number(document.getElementById('inputTokenNo')?.value) || Date.now();
+      const rawToken = Number(document.getElementById('inputTokenNo')?.value) || 0;
+      const tokenNo = getUniqueDailySaleId(rawToken);
       const date = document.getElementById('inputDate')?.value || getTodayISO();
       const mobile = (document.getElementById('inputMobile')?.value || '').trim();
       const qty = Number(document.getElementById('inputQty')?.value) || 1;
@@ -10011,11 +10311,40 @@
       return added;
     }
 
+    function getUniqueDailySaleId(preferredId) {
+      const sales = appState.dailySales || [];
+      const used = new Set(sales.map(s => Number(s.id)));
+      const pref = Number(preferredId);
+      if (pref && !isNaN(pref) && !used.has(pref)) return pref;
+      let maxId = sales.reduce((m, s) => Math.max(m, Number(s.id) || 0), 100);
+      while (used.has(maxId + 1)) maxId++;
+      return maxId + 1;
+    }
+
+    function deduplicateDailySaleIds() {
+      const sales = appState.dailySales || [];
+      const seen = new Set();
+      let maxId = sales.reduce((m, s) => Math.max(m, Number(s.id) || 0), 100);
+      let fixed = 0;
+      sales.forEach(s => {
+        const cur = Number(s.id);
+        if (!cur || isNaN(cur) || seen.has(cur)) {
+          while (seen.has(maxId + 1)) maxId++;
+          maxId++;
+          s.id = maxId;
+          fixed++;
+        }
+        seen.add(Number(s.id));
+      });
+      return fixed;
+    }
+
     function migrateAppState() {
-      const rep = { licStatus: 0, tallyKeys: 0, tallyDup: 0, portalsFixed: 0 };
+      const rep = { licStatus: 0, tallyKeys: 0, tallyDup: 0, portalsFixed: 0, dupTokensFixed: 0 };
       try {
         rep.portalsFixed = ensurePermanentPortals();
         rep.agentsFixed = ensurePermanentAgents();
+        rep.dupTokensFixed = deduplicateDailySaleIds();
         (appState.licRecords || []).forEach(l => {
           if (l.status === 'Partial / Due' && (Number(l.balance) || 0) <= 0) { l.status = 'Paid'; rep.licStatus++; }
         });
@@ -11907,6 +12236,12 @@
           if (retInp && savedTally.retDenom && Number(savedTally.retDenom[k]) > 0) retInp.value = savedTally.retDenom[k];
         });
       }
+      if (savedTally) {
+        const onlRetInp = document.getElementById('ag_online_return');
+        const onlRetNote = document.getElementById('ag_online_return_note');
+        if (onlRetInp && Number(savedTally.onlineReturn) > 0) onlRetInp.value = savedTally.onlineReturn;
+        if (onlRetNote && savedTally.onlineReturnNote) onlRetNote.value = savedTally.onlineReturnNote;
+      }
 
       recalcAgentModalTally();
       openModal('agentCashTallyModal');
@@ -11937,11 +12272,13 @@
       const onlEl = document.getElementById('agentModalOnlineCash');
       const grandEl = document.getElementById('agentModalGrandTotal');
       const onlAmt = currentAgentTallyOnlineAmount || 0;
+      const onlRet = Math.max(0, Number(document.getElementById('ag_online_return')?.value) || 0);
+      const netGrand = netCash + onlAmt - onlRet;
       if (onlEl) onlEl.textContent = `₹${onlAmt.toLocaleString('en-IN')}`;
-      if (grandEl) grandEl.textContent = `₹${(netCash + onlAmt).toLocaleString('en-IN')}`;
+      if (grandEl) grandEl.textContent = `₹${netGrand.toLocaleString('en-IN')}`;
 
       if (banner && matchText) {
-        const diff = (netCash + onlAmt) - target;
+        const diff = netGrand - target;
         if (target > 0 && diff === 0) {
           banner.className = 'p-3.5 rounded-2xl border border-emerald-300 bg-emerald-50 text-xs flex items-center justify-between';
           matchText.className = 'font-black text-emerald-700';
@@ -12006,6 +12343,10 @@
         if (recInp) recInp.value = '';
         if (retInp) retInp.value = '';
       });
+      const onlRetInp = document.getElementById('ag_online_return');
+      const onlRetNote = document.getElementById('ag_online_return_note');
+      if (onlRetInp) onlRetInp.value = '';
+      if (onlRetNote) onlRetNote.value = '';
       recalcAgentModalTally();
     }
 
@@ -12030,6 +12371,8 @@
       if (!appState.agentCashTallies) appState.agentCashTallies = {};
       const key = `${currentAgentTallyAgent}_${currentAgentTallyDate}`;
 
+      const onlineReturn = Math.max(0, Number(document.getElementById('ag_online_return')?.value) || 0);
+      const onlineReturnNote = (document.getElementById('ag_online_return_note')?.value || '').trim();
       appState.agentCashTallies[key] = {
         agent: currentAgentTallyAgent,
         date: currentAgentTallyDate,
@@ -12038,6 +12381,8 @@
         recSum: recSum,
         retSum: retSum,
         netCash: netCash,
+        onlineReturn: onlineReturn,
+        onlineReturnNote: onlineReturnNote,
         targetCash: currentAgentTallyTargetCash,
         policyCount: currentAgentTallyPolicies.length,
         updatedAt: new Date().toISOString()
@@ -14390,7 +14735,7 @@ renderSection7InvoiceShowcase();
       const modeVal = document.getElementById('sbModMode')?.value || 'Cash';
       const paidAmt = Math.max(0, Number(document.getElementById('sbModPaidAmt')?.value) || 0);
       const balanceAmt = Math.max(0, t.grandTotal - paidAmt);
-      const tokenNo = (appState.dailySales || []).reduce((max, s) => Math.max(max, Number(s.id) || 0), 100) + 1;
+      const tokenNo = getUniqueDailySaleId(0);
       const custId = generateCustIdAndLookup(custName, custMob);
 
       const newRecord = {
@@ -14579,8 +14924,9 @@ renderSection7InvoiceShowcase();
             <span>Total Premium: ₹${ctx.totPrem.toLocaleString('en-IN')}</span>
             <span>Online: ₹${ctx.totOnline.toLocaleString('en-IN')} | Cash: ₹${ctx.totCash.toLocaleString('en-IN')}</span>
           </div>
-          <div class="text-[11px] text-emerald-800">
-            <strong>Cash Denomination:</strong> ${recStr ? `Received: ${recStr}${retStr ? ' | Returned: ' + retStr : ''} (Net Cash: ₹${Number(ctx.tally.netCash || 0).toLocaleString('en-IN')})` : 'Abhi denomination save nahi hai (Cash Tally se fill kar sakte hain).'}
+          <div class="text-[11px] text-emerald-800 space-y-0.5">
+            <div><strong>Cash Denomination:</strong> ${recStr ? `Received: ${recStr}${retStr ? ' | Returned: ' + retStr : ''} (Net Cash: ₹${Number(ctx.tally.netCash || 0).toLocaleString('en-IN')})` : 'Abhi denomination save nahi hai (Cash Tally se fill kar sakte hain).'}</div>
+            ${(ctx.tally && Number(ctx.tally.onlineReturn) > 0) ? `<div class="text-rose-700 font-bold">Online Return (UPI/PhonePe): ₹${Number(ctx.tally.onlineReturn).toLocaleString('en-IN')}${ctx.tally.onlineReturnNote ? ' (' + ctx.tally.onlineReturnNote + ')' : ''}</div>` : ''}
           </div>`;
       }
     }
@@ -14610,6 +14956,10 @@ renderSection7InvoiceShowcase();
         if (recStr) lines.push(`Cash Denomination (Rec): ${recStr}`);
         if (retStr) lines.push(`Cash Returned: ${retStr}`);
         lines.push(`Net Cash Tally: ₹${Number(ctx.tally.netCash || 0).toLocaleString('en-IN')}`);
+        if (Number(ctx.tally.onlineReturn) > 0) {
+          const noteTxt = ctx.tally.onlineReturnNote ? ` (${ctx.tally.onlineReturnNote})` : '';
+          lines.push(`Online Return (UPI/PhonePe): ₹${Number(ctx.tally.onlineReturn).toLocaleString('en-IN')}${noteTxt}`);
+        }
       }
       return lines.join('\n');
     }
@@ -14646,7 +14996,554 @@ renderSection7InvoiceShowcase();
       }
     }
 
-</script>
+
+    // ================= MOBILE APP DOCK & LAUNCHER CONTROLLER =================
+    function toggleMobileQuickAddSheet(show) {
+      const el = document.getElementById('mobileQuickAddSheet');
+      if (!el) return;
+      if (show) {
+        el.classList.remove('hidden');
+        if (window.lucide) window.lucide.createIcons();
+      } else {
+        el.classList.add('hidden');
+      }
+    }
+
+    function toggleMobileAppLauncher(show) {
+      const el = document.getElementById('mobileAppLauncherSheet');
+      if (!el) return;
+      if (show) {
+        el.classList.remove('hidden');
+        if (window.lucide) window.lucide.createIcons();
+      } else {
+        el.classList.add('hidden');
+      }
+    }
+
+    function launchMobileSection(sectionId) {
+      toggleMobileAppLauncher(false);
+      navigateTo(sectionId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Sync active highlight on mobile bottom dock when navigating
+    (function hookMobileDockNav() {
+      const _origNav = window.navigateTo;
+      if (typeof _origNav === 'function') {
+        window.navigateTo = function(sectionId) {
+          _origNav(sectionId);
+          ['dashboard', 'daily', 'lic', 'more'].forEach(k => {
+            const btn = document.getElementById('mbNav-' + k);
+            if (!btn) return;
+            const isAct = (k === sectionId) || (k === 'more' && !['dashboard', 'daily', 'lic'].includes(sectionId));
+            btn.classList.toggle('active-tab', isAct);
+            const lbl = btn.querySelector('span:last-child');
+            if (lbl) lbl.className = isAct ? 'text-[10px] font-black text-blue-700' : 'text-[10px] font-bold text-slate-500';
+          });
+        };
+      }
+    })();
+
+  
+
+    // ================= 9. A4 RESUME MAKER ENGINE (DEFAULT ₹50) =================
+    let rmTemplate = 'classic';
+    let rmPhotoDataUrl = '';
+    let rmEduList = [
+      { exam: '10th (High School)', board: 'MP Board', year: '', marks: '' },
+      { exam: '12th (Higher Secondary)', board: 'MP Board', year: '', marks: '' },
+      { exam: 'Graduation (BA / B.Com / B.Sc)', board: 'DAVV Indore', year: '', marks: '' }
+    ];
+    let rmExpList = [];
+
+    const RM_PRESETS = {
+      fresher: {
+        role: 'Entry-Level Executive',
+        obj: 'To obtain a challenging entry-level position in a growth-oriented organization where I can apply my academic knowledge, learn new skills, and contribute effectively to team success.',
+        skills: 'MS Office (Word, Excel), Internet & Email, Communication, Time Management, Quick Learner'
+      },
+      operator: {
+        role: 'Computer Operator / Data Entry Operator',
+        obj: 'Seeking a responsible role as a Computer Operator where I can utilize my typing speed, online portal handling experience, and MS Office proficiency to ensure accurate and timely operations.',
+        skills: 'Hindi & English Typing, MS Word & Excel, Online Forms / MP Online / CSC, Scanning & Printing, PDF Editing'
+      },
+      office: {
+        role: 'Office Assistant',
+        obj: 'Dedicated and organized professional seeking an Office Assistant role to support daily administrative tasks, documentation, customer coordination, and smooth record keeping.',
+        skills: 'Documentation & Filing, MS Excel & Word, Phone & Client Handling, Basic Accounting, Hindi & English'
+      },
+      sales: {
+        role: 'Sales / Retail Executive',
+        obj: 'Result-oriented and polite candidate aiming to grow as a Sales Executive by delivering excellent customer service, achieving targets, and maintaining strong client relationships.',
+        skills: 'Customer Handling, Product Demonstration, Billing & POS, Persuasive Communication, Target Driven'
+      },
+      teacher: {
+        role: 'School Teacher',
+        obj: 'Passionate educator committed to fostering a supportive learning environment, simplifying concepts for students, and contributing to their academic and moral development.',
+        skills: 'Classroom Management, Lesson Planning, Student Assessment, Subject Explanation, Computer Basics'
+      },
+      field: {
+        role: 'Field Staff / Driver',
+        obj: 'Sincere and punctual candidate seeking a Field Executive or Driver role with a strong sense of route knowledge, safety, and timely task completion.',
+        skills: 'Local Route Knowledge, Valid Driving License, Time Punctuality, Vehicle Maintenance Basics, Teamwork'
+      }
+    };
+
+    function initResumeMaker() {
+      renderResumeEduInputs();
+      renderResumeExpInputs();
+      refreshResumeDraftDropdown();
+      setResumeTemplate(rmTemplate);
+      renderResumePreview();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function setResumeTemplate(tpl) {
+      rmTemplate = tpl || 'classic';
+      ['classic', 'modern', 'ats'].forEach(k => {
+        const btn = document.getElementById('rmTplBtn-' + k);
+        if (!btn) return;
+        btn.className = (k === rmTemplate)
+          ? 'px-2.5 py-2 rounded-xl text-[11px] font-black border-2 border-violet-600 bg-violet-50 text-violet-800 transition'
+          : 'px-2.5 py-2 rounded-xl text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-700 transition';
+      });
+      if (rmTemplate === 'ats') {
+        const chk = document.getElementById('rmShowPhoto');
+        if (chk) chk.checked = false;
+      }
+      renderResumePreview();
+    }
+
+    function applyResumePreset(key) {
+      const p = RM_PRESETS[key];
+      if (!p) return;
+      const roleEl = document.getElementById('rmTargetRole');
+      const objEl = document.getElementById('rmObjective');
+      const skEl = document.getElementById('rmSkills');
+      if (roleEl && !roleEl.value.trim()) roleEl.value = p.role;
+      if (objEl) objEl.value = p.obj;
+      if (skEl) skEl.value = p.skills;
+      renderResumePreview();
+    }
+
+    function handleResumePhotoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        rmPhotoDataUrl = ev.target.result || '';
+        const chk = document.getElementById('rmShowPhoto');
+        if (chk) chk.checked = true;
+        renderResumePreview();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearResumePhoto() {
+      rmPhotoDataUrl = '';
+      const inp = document.getElementById('rmPhotoInput');
+      if (inp) inp.value = '';
+      renderResumePreview();
+    }
+
+    function renderResumeEduInputs() {
+      const box = document.getElementById('rmEduRows');
+      if (!box) return;
+      box.innerHTML = rmEduList.map((ed, i) => `
+        <div class="grid grid-cols-12 gap-1.5 items-center bg-slate-50 p-2 rounded-xl border border-slate-200">
+          <input type="text" value="${escapeRmHtml(ed.exam)}" oninput="rmEduList[${i}].exam=this.value;renderResumePreview()" placeholder="Exam/Degree" class="col-span-4 px-2 py-1 bg-white border rounded-lg text-[11px] font-bold">
+          <input type="text" value="${escapeRmHtml(ed.board)}" oninput="rmEduList[${i}].board=this.value;renderResumePreview()" placeholder="Board/Univ" class="col-span-3 px-2 py-1 bg-white border rounded-lg text-[11px]">
+          <input type="text" value="${escapeRmHtml(ed.year)}" oninput="rmEduList[${i}].year=this.value;renderResumePreview()" placeholder="Year" class="col-span-2 px-1.5 py-1 bg-white border rounded-lg text-[11px] text-center">
+          <input type="text" value="${escapeRmHtml(ed.marks)}" oninput="rmEduList[${i}].marks=this.value;renderResumePreview()" placeholder="%" class="col-span-2 px-1.5 py-1 bg-white border rounded-lg text-[11px] text-center">
+          <button type="button" onclick="rmEduList.splice(${i},1);renderResumeEduInputs();renderResumePreview()" class="col-span-1 text-rose-500 font-black text-sm">×</button>
+        </div>
+      `).join('');
+    }
+
+    function addResumeEduRow() {
+      rmEduList.push({ exam: '', board: '', year: '', marks: '' });
+      renderResumeEduInputs();
+      renderResumePreview();
+    }
+
+    function renderResumeExpInputs() {
+      const box = document.getElementById('rmExpRows');
+      if (!box) return;
+      if (rmExpList.length === 0) {
+        box.innerHTML = '<div class="text-[11px] text-slate-400 italic px-1">Fresher ke liye blank chhodein ya "+ Add Job" dabayein.</div>';
+        return;
+      }
+      box.innerHTML = rmExpList.map((ex, i) => `
+        <div class="bg-emerald-50/50 p-2 rounded-xl border border-emerald-200 space-y-1.5">
+          <div class="grid grid-cols-12 gap-1.5 items-center">
+            <input type="text" value="${escapeRmHtml(ex.role)}" oninput="rmExpList[${i}].role=this.value;renderResumePreview()" placeholder="Job Role" class="col-span-4 px-2 py-1 bg-white border rounded-lg text-[11px] font-bold">
+            <input type="text" value="${escapeRmHtml(ex.company)}" oninput="rmExpList[${i}].company=this.value;renderResumePreview()" placeholder="Company/Shop" class="col-span-4 px-2 py-1 bg-white border rounded-lg text-[11px]">
+            <input type="text" value="${escapeRmHtml(ex.duration)}" oninput="rmExpList[${i}].duration=this.value;renderResumePreview()" placeholder="2023-25" class="col-span-3 px-2 py-1 bg-white border rounded-lg text-[11px]">
+            <button type="button" onclick="rmExpList.splice(${i},1);renderResumeExpInputs();renderResumePreview()" class="col-span-1 text-rose-500 font-black text-sm">×</button>
+          </div>
+          <input type="text" value="${escapeRmHtml(ex.detail)}" oninput="rmExpList[${i}].detail=this.value;renderResumePreview()" placeholder="Work details / key responsibility" class="w-full px-2 py-1 bg-white border rounded-lg text-[11px]">
+        </div>
+      `).join('');
+    }
+
+    function addResumeExpRow() {
+      rmExpList.push({ role: '', company: '', duration: '', detail: '' });
+      renderResumeExpInputs();
+      renderResumePreview();
+    }
+
+    function escapeRmHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function getResumeFormData() {
+      return {
+        template: rmTemplate,
+        showPhoto: Boolean(document.getElementById('rmShowPhoto')?.checked),
+        photo: rmPhotoDataUrl,
+        name: (document.getElementById('rmFullName')?.value || '').trim(),
+        role: (document.getElementById('rmTargetRole')?.value || '').trim(),
+        phone: (document.getElementById('rmPhone')?.value || '').trim(),
+        email: (document.getElementById('rmEmail')?.value || '').trim(),
+        dob: (document.getElementById('rmDob')?.value || '').trim(),
+        father: (document.getElementById('rmFatherName')?.value || '').trim(),
+        address: (document.getElementById('rmAddress')?.value || '').trim(),
+        marital: (document.getElementById('rmMarital')?.value || '').trim(),
+        objective: (document.getElementById('rmObjective')?.value || '').trim(),
+        skills: (document.getElementById('rmSkills')?.value || '').trim(),
+        certs: (document.getElementById('rmCerts')?.value || '').trim(),
+        languages: (document.getElementById('rmLanguages')?.value || '').trim(),
+        showDecl: Boolean(document.getElementById('rmShowDecl')?.checked),
+        education: rmEduList.filter(e => e.exam || e.board || e.year || e.marks),
+        experience: rmExpList.filter(e => e.role || e.company || e.duration || e.detail)
+      };
+    }
+
+    function buildResumeHTML(d) {
+      const name = escapeRmHtml(d.name || 'CANDIDATE NAME');
+      const role = escapeRmHtml(d.role || 'Target Job Role');
+      const skillTags = (d.skills || '').split(',').map(x => x.trim()).filter(Boolean);
+      const photoBox = (d.showPhoto && d.photo)
+        ? `<img src="${d.photo}" alt="Photo" style="width:96px;height:116px;object-fit:cover;border-radius:6px;border:2px solid #cbd5e1;flex-shrink:0;">`
+        : (d.showPhoto ? `<div style="width:96px;height:116px;border:1.5px dashed #94a3b8;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#64748b;text-align:center;flex-shrink:0;">Passport<br>Photo</div>` : '');
+
+      const eduRows = d.education.map(ed => `
+        <tr>
+          <td style="padding:6px 8px;border:1px solid #cbd5e1;font-weight:700;">${escapeRmHtml(ed.exam)}</td>
+          <td style="padding:6px 8px;border:1px solid #cbd5e1;">${escapeRmHtml(ed.board)}</td>
+          <td style="padding:6px 8px;border:1px solid #cbd5e1;text-align:center;">${escapeRmHtml(ed.year)}</td>
+          <td style="padding:6px 8px;border:1px solid #cbd5e1;text-align:center;font-weight:700;">${escapeRmHtml(ed.marks)}</td>
+        </tr>`).join('');
+
+      const expHtml = d.experience.length > 0 ? d.experience.map(ex => `
+        <div style="margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;font-weight:700;font-size:12px;color:#0f172a;">
+            <span>${escapeRmHtml(ex.role)}${ex.company ? ' — ' + escapeRmHtml(ex.company) : ''}</span>
+            <span style="color:#475569;font-size:11px;">${escapeRmHtml(ex.duration)}</span>
+          </div>
+          ${ex.detail ? `<div style="font-size:11px;color:#334155;margin-top:2px;">• ${escapeRmHtml(ex.detail)}</div>` : ''}
+        </div>`).join('') : `<div style="font-size:11.5px;color:#475569;">Fresher (Eager to learn and contribute).</div>`;
+
+      const declHtml = d.showDecl ? `
+        <div style="margin-top:auto;padding-top:14px;border-top:1px solid #cbd5e1;">
+          <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#1e293b;margin-bottom:4px;">Declaration</div>
+          <p style="font-size:11px;color:#334155;line-height:1.45;margin:0 0 18px 0;">I hereby declare that all the information provided above is true and correct to the best of my knowledge and belief.</p>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:#1e293b;">
+            <div><strong>Date:</strong> ${getTodayDisplay()}<br><strong>Place:</strong> ${escapeRmHtml((d.address || 'Manawar').split(',')[0])}</div>
+            <div style="text-align:right;font-weight:800;padding-top:14px;">(${name})<br><span style="font-weight:400;font-size:10px;">Signature</span></div>
+          </div>
+        </div>` : '';
+
+      if (d.template === 'modern') {
+        return `
+          <div style="display:flex;min-height:297mm;font-family:Inter,Arial,sans-serif;color:#1e293b;background:#fff;">
+            <div style="width:34%;background:#0f172a;color:#f8fafc;padding:24px 18px;box-sizing:border-box;">
+              ${photoBox ? `<div style="display:flex;justify-content:center;margin-bottom:14px;">${photoBox}</div>` : ''}
+              <h1 style="font-size:20px;font-weight:900;margin:0;line-height:1.15;text-transform:uppercase;color:#fff;">${name}</h1>
+              <div style="font-size:11.5px;color:#38bdf8;font-weight:700;margin-top:4px;margin-bottom:16px;">${role}</div>
+              <div style="font-size:10px;font-weight:800;letter-spacing:1px;color:#38bdf8;border-bottom:1px solid #334155;padding-bottom:3px;margin-bottom:8px;text-transform:uppercase;">Contact</div>
+              <div style="font-size:11px;line-height:1.65;margin-bottom:16px;">
+                ${d.phone ? `<div>📞 ${escapeRmHtml(d.phone)}</div>` : ''}
+                ${d.email ? `<div style="word-break:break-all;">✉️ ${escapeRmHtml(d.email)}</div>` : ''}
+                ${d.address ? `<div>📍 ${escapeRmHtml(d.address)}</div>` : ''}
+              </div>
+              <div style="font-size:10px;font-weight:800;letter-spacing:1px;color:#38bdf8;border-bottom:1px solid #334155;padding-bottom:3px;margin-bottom:8px;text-transform:uppercase;">Personal Info</div>
+              <div style="font-size:11px;line-height:1.65;margin-bottom:16px;">
+                ${d.father ? `<div><strong>Father:</strong> ${escapeRmHtml(d.father)}</div>` : ''}
+                ${d.dob ? `<div><strong>DOB:</strong> ${escapeRmHtml(d.dob)}</div>` : ''}
+                ${d.marital ? `<div><strong>Status:</strong> ${escapeRmHtml(d.marital)}</div>` : ''}
+                ${d.languages ? `<div><strong>Languages:</strong> ${escapeRmHtml(d.languages)}</div>` : ''}
+              </div>
+              ${skillTags.length ? `<div style="font-size:10px;font-weight:800;letter-spacing:1px;color:#38bdf8;border-bottom:1px solid #334155;padding-bottom:3px;margin-bottom:8px;text-transform:uppercase;">Skills</div>
+                <div style="display:flex;flex-wrap:wrap;gap:5px;">${skillTags.map(s => `<span style="background:#1e293b;border:1px solid #38bdf8;color:#e0f2fe;padding:2px 7px;border-radius:10px;font-size:10px;font-weight:600;">${escapeRmHtml(s)}</span>`).join('')}</div>` : ''}
+            </div>
+            <div style="width:66%;padding:26px 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;">
+              ${d.objective ? `<div><div style="font-size:12px;font-weight:900;color:#0284c7;text-transform:uppercase;border-bottom:2px solid #0284c7;padding-bottom:3px;margin-bottom:6px;">Career Objective</div><p style="font-size:11.5px;line-height:1.5;margin:0;color:#334155;">${escapeRmHtml(d.objective)}</p></div>` : ''}
+              <div><div style="font-size:12px;font-weight:900;color:#0284c7;text-transform:uppercase;border-bottom:2px solid #0284c7;padding-bottom:3px;margin-bottom:6px;">Education Qualification</div>
+                <table style="width:100%;border-collapse:collapse;font-size:11px;"><thead><tr style="background:#e0f2fe;color:#0c4a6e;"><th style="padding:6px 8px;border:1px solid #cbd5e1;text-align:left;">Exam / Degree</th><th style="padding:6px 8px;border:1px solid #cbd5e1;text-align:left;">Board / Univ</th><th style="padding:6px 8px;border:1px solid #cbd5e1;">Year</th><th style="padding:6px 8px;border:1px solid #cbd5e1;">%</th></tr></thead><tbody>${eduRows}</tbody></table>
+              </div>
+              <div><div style="font-size:12px;font-weight:900;color:#0284c7;text-transform:uppercase;border-bottom:2px solid #0284c7;padding-bottom:3px;margin-bottom:6px;">Work Experience</div>${expHtml}</div>
+              ${d.certs ? `<div><div style="font-size:12px;font-weight:900;color:#0284c7;text-transform:uppercase;border-bottom:2px solid #0284c7;padding-bottom:3px;margin-bottom:6px;">Certifications</div><p style="font-size:11.5px;margin:0;color:#334155;">${escapeRmHtml(d.certs)}</p></div>` : ''}
+              ${declHtml}
+            </div>
+          </div>`;
+      }
+
+      if (d.template === 'ats') {
+        return `
+          <div style="padding:28px 32px;min-height:297mm;font-family:Georgia,Arial,sans-serif;color:#111827;background:#fff;box-sizing:border-box;display:flex;flex-direction:column;gap:13px;">
+            <div style="text-align:center;border-bottom:2px solid #111827;padding-bottom:10px;">
+              <h1 style="font-size:24px;font-weight:900;margin:0;letter-spacing:0.5px;text-transform:uppercase;">${name}</h1>
+              ${d.role ? `<div style="font-size:12px;font-weight:700;color:#374151;margin-top:2px;">${role}</div>` : ''}
+              <div style="font-size:11px;color:#374151;margin-top:5px;">${[d.phone, d.email, d.address].filter(Boolean).map(escapeRmHtml).join('  |  ')}</div>
+            </div>
+            ${d.objective ? `<div><div style="font-size:11.5px;font-weight:900;text-transform:uppercase;border-bottom:1px solid #9ca3af;padding-bottom:2px;margin-bottom:5px;">Summary / Objective</div><p style="font-size:11.5px;line-height:1.48;margin:0;">${escapeRmHtml(d.objective)}</p></div>` : ''}
+            ${skillTags.length ? `<div><div style="font-size:11.5px;font-weight:900;text-transform:uppercase;border-bottom:1px solid #9ca3af;padding-bottom:2px;margin-bottom:5px;">Key Skills</div><p style="font-size:11.5px;line-height:1.45;margin:0;">${skillTags.map(escapeRmHtml).join(' • ')}</p></div>` : ''}
+            <div><div style="font-size:11.5px;font-weight:900;text-transform:uppercase;border-bottom:1px solid #9ca3af;padding-bottom:2px;margin-bottom:6px;">Education</div>
+              <table style="width:100%;border-collapse:collapse;font-size:11px;"><thead><tr style="background:#f3f4f6;"><th style="padding:5px 8px;border:1px solid #d1d5db;text-align:left;">Qualification</th><th style="padding:5px 8px;border:1px solid #d1d5db;text-align:left;">Board / University</th><th style="padding:5px 8px;border:1px solid #d1d5db;">Year</th><th style="padding:5px 8px;border:1px solid #d1d5db;">Score</th></tr></thead><tbody>${eduRows}</tbody></table>
+            </div>
+            <div><div style="font-size:11.5px;font-weight:900;text-transform:uppercase;border-bottom:1px solid #9ca3af;padding-bottom:2px;margin-bottom:5px;">Experience</div>${expHtml}</div>
+            ${d.certs ? `<div><div style="font-size:11.5px;font-weight:900;text-transform:uppercase;border-bottom:1px solid #9ca3af;padding-bottom:2px;margin-bottom:5px;">Certifications</div><p style="font-size:11.5px;margin:0;">${escapeRmHtml(d.certs)}</p></div>` : ''}
+            ${(d.dob || d.father || d.languages) ? `<div><div style="font-size:11.5px;font-weight:900;text-transform:uppercase;border-bottom:1px solid #9ca3af;padding-bottom:2px;margin-bottom:5px;">Additional Details</div><p style="font-size:11px;margin:0;line-height:1.6;">${d.father ? '<strong>Father:</strong> '+escapeRmHtml(d.father)+'  |  ' : ''}${d.dob ? '<strong>DOB:</strong> '+escapeRmHtml(d.dob)+'  |  ' : ''}${d.languages ? '<strong>Languages:</strong> '+escapeRmHtml(d.languages) : ''}</p></div>` : ''}
+            ${declHtml}
+          </div>`;
+      }
+
+      // Default: Classic / Bio-Data
+      return `
+        <div style="padding:26px 28px;min-height:297mm;font-family:Inter,Arial,sans-serif;color:#1e293b;background:#fff;box-sizing:border-box;display:flex;flex-direction:column;gap:13px;">
+          <div style="text-align:center;font-size:11px;font-weight:900;letter-spacing:2.5px;color:#475569;text-transform:uppercase;">CURRICULUM VITAE / RESUME</div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:3px solid #1e3a8a;padding-bottom:12px;">
+            <div>
+              <h1 style="font-size:24px;font-weight:900;margin:0;color:#0f172a;text-transform:uppercase;">${name}</h1>
+              ${d.role ? `<div style="font-size:12.5px;font-weight:700;color:#1d4ed8;margin-top:2px;">${role}</div>` : ''}
+              <div style="font-size:11.5px;color:#334155;line-height:1.6;margin-top:6px;">
+                ${d.address ? `<div><strong>Address:</strong> ${escapeRmHtml(d.address)}</div>` : ''}
+                ${d.phone ? `<div><strong>Mobile:</strong> ${escapeRmHtml(d.phone)}${d.email ? ' &nbsp;|&nbsp; <strong>Email:</strong> ' + escapeRmHtml(d.email) : ''}</div>` : (d.email ? `<div><strong>Email:</strong> ${escapeRmHtml(d.email)}</div>` : '')}
+              </div>
+            </div>
+            ${photoBox}
+          </div>
+          ${d.objective ? `<div><div style="background:#eff6ff;border-left:4px solid #1e3a8a;padding:4px 10px;font-size:12px;font-weight:900;color:#1e3a8a;text-transform:uppercase;margin-bottom:6px;">Career Objective</div><p style="font-size:11.5px;line-height:1.5;margin:0;color:#334155;">${escapeRmHtml(d.objective)}</p></div>` : ''}
+          <div><div style="background:#eff6ff;border-left:4px solid #1e3a8a;padding:4px 10px;font-size:12px;font-weight:900;color:#1e3a8a;text-transform:uppercase;margin-bottom:6px;">Academic Qualification</div>
+            <table style="width:100%;border-collapse:collapse;font-size:11.5px;"><thead><tr style="background:#1e3a8a;color:#fff;"><th style="padding:6px 8px;border:1px solid #1e3a8a;text-align:left;">Exam / Degree</th><th style="padding:6px 8px;border:1px solid #1e3a8a;text-align:left;">Board / University</th><th style="padding:6px 8px;border:1px solid #1e3a8a;">Year</th><th style="padding:6px 8px;border:1px solid #1e3a8a;">% / Grade</th></tr></thead><tbody>${eduRows}</tbody></table>
+          </div>
+          <div><div style="background:#eff6ff;border-left:4px solid #1e3a8a;padding:4px 10px;font-size:12px;font-weight:900;color:#1e3a8a;text-transform:uppercase;margin-bottom:6px;">Work Experience</div>${expHtml}</div>
+          ${(d.skills || d.certs) ? `<div><div style="background:#eff6ff;border-left:4px solid #1e3a8a;padding:4px 10px;font-size:12px;font-weight:900;color:#1e3a8a;text-transform:uppercase;margin-bottom:6px;">Technical Skills & Certifications</div>
+            ${d.skills ? `<div style="font-size:11.5px;margin-bottom:4px;"><strong>Skills:</strong> ${escapeRmHtml(d.skills)}</div>` : ''}
+            ${d.certs ? `<div style="font-size:11.5px;"><strong>Certificates:</strong> ${escapeRmHtml(d.certs)}</div>` : ''}
+          </div>` : ''}
+          <div><div style="background:#eff6ff;border-left:4px solid #1e3a8a;padding:4px 10px;font-size:12px;font-weight:900;color:#1e3a8a;text-transform:uppercase;margin-bottom:6px;">Personal Details</div>
+            <table style="width:100%;font-size:11.5px;border-collapse:collapse;">
+              ${d.father ? `<tr><td style="padding:3px 0;width:32%;font-weight:700;">Father's Name</td><td>: ${escapeRmHtml(d.father)}</td></tr>` : ''}
+              ${d.dob ? `<tr><td style="padding:3px 0;font-weight:700;">Date of Birth</td><td>: ${escapeRmHtml(d.dob)}</td></tr>` : ''}
+              ${d.marital ? `<tr><td style="padding:3px 0;font-weight:700;">Marital Status / Nationality</td><td>: ${escapeRmHtml(d.marital)}</td></tr>` : ''}
+              ${d.languages ? `<tr><td style="padding:3px 0;font-weight:700;">Languages Known</td><td>: ${escapeRmHtml(d.languages)}</td></tr>` : ''}
+            </table>
+          </div>
+          ${declHtml}
+        </div>`;
+    }
+
+    function renderResumePreview() {
+      const box = document.getElementById('resumeA4Preview');
+      if (!box) return;
+      box.innerHTML = buildResumeHTML(getResumeFormData());
+    }
+
+    function printResumeA4() {
+      const htmlContent = buildResumeHTML(getResumeFormData());
+      const w = window.open('', '_blank', 'width=850,height=1050');
+      if (!w) { showToast('Popup blocked — allow popups to print A4 PDF.', 'warning'); return; }
+      w.document.write(`<!DOCTYPE html><html><head><title>Resume - ${escapeRmHtml(getResumeFormData().name || 'A4')}</title><style>@page{size:A4 portrait;margin:0;}body{margin:0;padding:0;background:#fff;}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;}</style></head><body>${htmlContent}<script>window.onload=function(){window.print();};<\/script></body></html>`);
+      w.document.close();
+    }
+
+    function saveResumeDraft() {
+      const d = getResumeFormData();
+      if (!d.name) { showToast('Draft save karne ke liye Candidate Name daalein.', 'warning'); return; }
+      if (!Array.isArray(appState.savedResumes)) appState.savedResumes = [];
+      const id = 'res_' + Date.now();
+      appState.savedResumes.unshift({ id, savedAt: new Date().toISOString(), label: `${d.name} (${getTodayDisplay()})`, data: d });
+      if (appState.savedResumes.length > 30) appState.savedResumes = appState.savedResumes.slice(0, 30);
+      saveAppState();
+      refreshResumeDraftDropdown();
+      showToast(`Resume draft saved: ${d.name}`, 'success');
+    }
+
+    function refreshResumeDraftDropdown() {
+      const sel = document.getElementById('rmSavedDraftSelect');
+      if (!sel) return;
+      const list = Array.isArray(appState.savedResumes) ? appState.savedResumes : [];
+      sel.innerHTML = '<option value="">-- Load Saved Resume Draft --</option>' +
+        list.map(r => `<option value="${r.id}">${escapeRmHtml(r.label)}</option>`).join('');
+    }
+
+    function loadSelectedResumeDraft() {
+      const id = document.getElementById('rmSavedDraftSelect')?.value;
+      if (!id) return;
+      const found = (appState.savedResumes || []).find(r => r.id === id);
+      if (!found || !found.data) return;
+      const d = found.data;
+      document.getElementById('rmFullName').value = d.name || '';
+      document.getElementById('rmTargetRole').value = d.role || '';
+      document.getElementById('rmPhone').value = d.phone || '';
+      document.getElementById('rmEmail').value = d.email || '';
+      document.getElementById('rmDob').value = d.dob || '';
+      document.getElementById('rmFatherName').value = d.father || '';
+      document.getElementById('rmAddress').value = d.address || '';
+      document.getElementById('rmMarital').value = d.marital || '';
+      document.getElementById('rmObjective').value = d.objective || '';
+      document.getElementById('rmSkills').value = d.skills || '';
+      document.getElementById('rmCerts').value = d.certs || '';
+      document.getElementById('rmLanguages').value = d.languages || 'Hindi, English';
+      document.getElementById('rmShowPhoto').checked = Boolean(d.showPhoto);
+      document.getElementById('rmShowDecl').checked = Boolean(d.showDecl);
+      rmPhotoDataUrl = d.photo || '';
+      rmEduList = Array.isArray(d.education) && d.education.length ? JSON.parse(JSON.stringify(d.education)) : [{ exam: '', board: '', year: '', marks: '' }];
+      rmExpList = Array.isArray(d.experience) ? JSON.parse(JSON.stringify(d.experience)) : [];
+      setResumeTemplate(d.template || 'classic');
+      renderResumeEduInputs();
+      renderResumeExpInputs();
+      renderResumePreview();
+      showToast(`Loaded resume: ${d.name}`, 'info');
+    }
+
+    function deleteSelectedResumeDraft() {
+      const id = document.getElementById('rmSavedDraftSelect')?.value;
+      if (!id) return;
+      appState.savedResumes = (appState.savedResumes || []).filter(r => r.id !== id);
+      saveAppState();
+      refreshResumeDraftDropdown();
+      showToast('Draft deleted.', 'info');
+    }
+
+    function saveResumeToDailyBilling() {
+      const d = getResumeFormData();
+      if (!d.name) { showToast('Billing se pehle Candidate Name daalein.', 'warning'); return; }
+      const fee = Math.max(0, Number(document.getElementById('rmChargeInput')?.value) || 50);
+      const tokenNo = getUniqueDailySaleId(0);
+      const mob = String(d.phone || '').replace(/[^0-9]/g, '').slice(-10);
+      const newRecord = {
+        id: tokenNo,
+        date: getTodayISO(),
+        customer: d.name,
+        mobile: mob,
+        custId: generateCustIdAndLookup(d.name, mob),
+        service: 'Resume / CV Typing & A4 Print',
+        qty: 1,
+        rate: fee,
+        cost: 2,
+        gross: fee,
+        discount: 0,
+        actual: fee,
+        paid: fee,
+        balance: 0,
+        advance: 0,
+        mode: 'Cash',
+        appNo: '',
+        fatherName: d.father || '',
+        dob: '',
+        panPassword: '',
+        time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+      };
+      if (!Array.isArray(appState.dailySales)) appState.dailySales = [];
+      appState.dailySales.unshift(newRecord);
+      saveAppState();
+      recalculateAllCustomersLedger();
+      populateCustomerDatalist();
+      renderDailyTable();
+      renderDashboard();
+      renderPhoneDirectory();
+      showToast(`✅ Resume Bill saved! Token #${tokenNo} (₹${fee}) added to Daily Billing.`, 'success');
+    }
+
+    function resetResumeForm() {
+      ['rmFullName','rmTargetRole','rmPhone','rmEmail','rmDob','rmFatherName','rmAddress','rmMarital','rmObjective','rmSkills','rmCerts'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      document.getElementById('rmLanguages').value = 'Hindi, English';
+      document.getElementById('rmJobPreset').value = '';
+      rmPhotoDataUrl = '';
+      rmEduList = [
+        { exam: '10th (High School)', board: 'MP Board', year: '', marks: '' },
+        { exam: '12th (Higher Secondary)', board: 'MP Board', year: '', marks: '' },
+        { exam: 'Graduation (BA / B.Com / B.Sc)', board: 'DAVV Indore', year: '', marks: '' }
+      ];
+      rmExpList = [];
+      renderResumeEduInputs();
+      renderResumeExpInputs();
+      renderResumePreview();
+    }
+
+  
+
+    // ================= CHANGE SECRET PIN (LOCAL + CLOUD) =================
+    async function handleChangeSecretPin() {
+      const cur = (document.getElementById('changePinCurrent')?.value || '').trim();
+      const nw = (document.getElementById('changePinNew')?.value || '').trim();
+      const cf = (document.getElementById('changePinConfirm')?.value || '').trim();
+      const msgEl = document.getElementById('changePinStatusMsg');
+
+      const showPinMsg = (txt, isOk) => {
+        if (!msgEl) return;
+        msgEl.textContent = txt;
+        msgEl.className = 'text-xs font-bold p-2.5 rounded-xl border ' + (isOk
+          ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+          : 'bg-rose-50 text-rose-700 border-rose-200');
+        msgEl.classList.remove('hidden');
+      };
+
+      if (!cur || !nw || !cf) { showPinMsg('⚠️ Teeno PIN fields bharna zaroori hai.', false); return; }
+      if (nw.length < 4) { showPinMsg('⚠️ Naya PIN kam se kam 4 digit/character ka hona chahiye.', false); return; }
+      if (nw !== cf) { showPinMsg('⚠️ New PIN aur Confirm PIN match nahi kar rahe.', false); return; }
+
+      const activePin = getActiveSessionPin();
+      const savedHash = localStorage.getItem('smrw_offline_pin_hash');
+      const curHash = await sha256Hex(cur);
+      if ((activePin && cur !== activePin) && (!savedHash || curHash !== savedHash)) {
+        showPinMsg('❌ Current PIN galat hai!', false);
+        return;
+      }
+
+      // Try updating PIN directly on Google Apps Script Cloud
+      let cloudUpdated = false;
+      try {
+        const res = await cloudPost({ action: 'changePin', pin: cur, newPin: nw });
+        if (res && res.ok) {
+          cloudUpdated = true;
+        } else if (res && res.error === 'Invalid Secret PIN') {
+          showPinMsg('❌ Cloud ne purana PIN reject kar diya. Sahi current PIN daalein.', false);
+          return;
+        }
+      } catch (e) {
+        console.warn('Cloud changePin skipped:', e);
+      }
+
+      // Always update local session / offline hash / trusted pin
+      const newHash = await sha256Hex(nw);
+      sessionStorage.setItem('smrw_session_pin', nw);
+      localStorage.setItem('smrw_offline_pin_hash', newHash);
+      if (localStorage.getItem('smrw_trusted_pin')) {
+        localStorage.setItem('smrw_trusted_pin', nw);
+      }
+
+      ['changePinCurrent', 'changePinNew', 'changePinConfirm'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+
+      if (cloudUpdated) {
+        showPinMsg('✅ Secret PIN Cloud & Is Device dono par update ho gaya! Ab har jagah naya PIN kaam karega.', true);
+        showToast('🔐 Cloud + Local PIN updated successfully!', 'success');
+      } else {
+        showPinMsg('✅ Is device par PIN change ho gaya! Cloud Sync ke liye ek baar Apps Script me changePin wala updated Code.gs deploy karein (ya SYNC_PIN line badal dein).', true);
+        showToast('🔐 Local PIN updated! Update Apps Script to sync PIN on cloud.', 'info');
+      }
+    }
+
+  </script>
 
   <!-- School Billing -> Save to Daily Billing & Cut Stock Modal -->
   <div id="sbSaveBillingModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
@@ -14756,6 +15653,153 @@ renderSection7InvoiceShowcase();
             📱 Send 1-Click WhatsApp
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================= MOBILE APP FLOATING BOTTOM DOCK (md:hidden) ================= -->
+  <nav id="mobileAppBottomNav" class="md:hidden fixed bottom-2.5 left-2.5 right-2.5 z-40 mobile-app-dock bg-white/95 backdrop-blur-xl border border-slate-200/90 rounded-3xl px-2 py-1.5 flex items-end justify-around">
+    <button type="button" id="mbNav-dashboard" onclick="navigateTo('dashboard')" class="mobile-dock-tab active-tab flex flex-col items-center gap-0.5 flex-1 py-1 text-slate-500">
+      <span class="dock-pill w-10 h-8 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center transition">
+        <i data-lucide="home" class="w-4 h-4"></i>
+      </span>
+      <span class="text-[10px] font-extrabold text-blue-700">Home</span>
+    </button>
+
+    <button type="button" id="mbNav-daily" onclick="navigateTo('daily')" class="mobile-dock-tab flex flex-col items-center gap-0.5 flex-1 py-1 text-slate-500">
+      <span class="dock-pill w-10 h-8 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 text-white flex items-center justify-center transition">
+        <i data-lucide="receipt" class="w-4 h-4"></i>
+      </span>
+      <span class="text-[10px] font-bold">Billing</span>
+    </button>
+
+    <!-- Center Raised 3D Quick Action FAB -->
+    <button type="button" onclick="toggleMobileQuickAddSheet(true)" class="flex flex-col items-center -mt-6 flex-1" aria-label="Quick Add">
+      <span class="mobile-dock-fab w-14 h-14 rounded-full text-white flex items-center justify-center border-4 border-white">
+        <i data-lucide="plus" class="w-7 h-7 stroke-[2.8]"></i>
+      </span>
+      <span class="text-[10px] font-black text-rose-600 mt-0.5">Quick +</span>
+    </button>
+
+    <button type="button" id="mbNav-lic" onclick="navigateTo('lic')" class="mobile-dock-tab flex flex-col items-center gap-0.5 flex-1 py-1 text-slate-500">
+      <span class="dock-pill w-10 h-8 rounded-2xl bg-gradient-to-br from-cyan-500 to-teal-600 text-white flex items-center justify-center transition">
+        <i data-lucide="shield-check" class="w-4 h-4"></i>
+      </span>
+      <span class="text-[10px] font-bold">LIC</span>
+    </button>
+
+    <button type="button" id="mbNav-more" onclick="toggleMobileAppLauncher(true)" class="mobile-dock-tab flex flex-col items-center gap-0.5 flex-1 py-1 text-slate-500">
+      <span class="dock-pill w-10 h-8 rounded-2xl bg-gradient-to-br from-emerald-500 to-green-600 text-white flex items-center justify-center transition">
+        <i data-lucide="layout-grid" class="w-4 h-4"></i>
+      </span>
+      <span class="text-[10px] font-bold">All Apps</span>
+    </button>
+  </nav>
+
+  <!-- ================= MOBILE QUICK ADD BOTTOM SHEET ================= -->
+  <div id="mobileQuickAddSheet" class="md:hidden fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-950/60 mobile-sheet-backdrop" onclick="toggleMobileQuickAddSheet(false)"></div>
+    <div class="absolute bottom-0 left-0 right-0 bg-white rounded-t-3xl p-5 pb-8 shadow-2xl border-t border-slate-200 space-y-4">
+      <div class="w-12 h-1.5 bg-slate-300 rounded-full mx-auto"></div>
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-black text-slate-900">⚡ Quick Action Menu</h3>
+          <p class="text-[11px] text-slate-500">1-Tap me nayi entry ya tool kholein</p>
+        </div>
+        <button type="button" onclick="toggleMobileQuickAddSheet(false)" class="p-2 bg-slate-100 rounded-full text-slate-600">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" onclick="toggleMobileQuickAddSheet(false); navigateTo('daily'); setTimeout(()=>document.getElementById('inputCustomerName')?.focus(),120);" class="btn-3d btn-3d-blue rounded-2xl p-4 flex items-center gap-3 text-left">
+          <i data-lucide="clipboard-list" class="w-6 h-6 flex-shrink-0"></i>
+          <div><div class="font-black text-xs">+ Daily Bill</div><div class="text-[10px] opacity-85">Naya counter bill</div></div>
+        </button>
+        <button type="button" onclick="toggleMobileQuickAddSheet(false); navigateTo('lic'); setTimeout(()=>document.getElementById('licPolicyNo')?.focus(),120);" class="btn-3d btn-3d-cyan rounded-2xl p-4 flex items-center gap-3 text-left">
+          <i data-lucide="shield-check" class="w-6 h-6 flex-shrink-0"></i>
+          <div><div class="font-black text-xs">+ LIC Premium</div><div class="text-[10px] opacity-85">Policy jama entry</div></div>
+        </button>
+        <button type="button" onclick="toggleMobileQuickAddSheet(false); navigateTo('expense');" class="btn-3d btn-3d-rose rounded-2xl p-4 flex items-center gap-3 text-left">
+          <i data-lucide="wallet" class="w-6 h-6 flex-shrink-0"></i>
+          <div><div class="font-black text-xs">+ Expense</div><div class="text-[10px] opacity-85">Shop cashbook</div></div>
+        </button>
+        <button type="button" onclick="toggleMobileQuickAddSheet(false); navigateTo('schoolbill');" class="btn-3d btn-3d-violet rounded-2xl p-4 flex items-center gap-3 text-left">
+          <i data-lucide="graduation-cap" class="w-6 h-6 flex-shrink-0"></i>
+          <div><div class="font-black text-xs">School Billing</div><div class="text-[10px] opacity-85">Exam paper bill</div></div>
+        </button>
+        <button type="button" onclick="toggleMobileQuickAddSheet(false); navigateTo('photostudio');" class="btn-3d btn-3d-orange rounded-2xl p-4 flex items-center gap-3 text-left">
+          <i data-lucide="camera" class="w-6 h-6 flex-shrink-0"></i>
+          <div><div class="font-black text-xs">Photo Studio</div><div class="text-[10px] opacity-85">Passport 300 DPI</div></div>
+        </button>
+        <button type="button" onclick="toggleMobileQuickAddSheet(false); openSmartClosingModal();" class="btn-3d btn-3d-emerald rounded-2xl p-4 flex items-center gap-3 text-left">
+          <i data-lucide="calculator" class="w-6 h-6 flex-shrink-0"></i>
+          <div><div class="font-black text-xs">Evening Close</div><div class="text-[10px] opacity-85">Cash closing wizard</div></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MOBILE ALL-APPS 3D LAUNCHER SHEET ================= -->
+  <div id="mobileAppLauncherSheet" class="md:hidden fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-950/65 mobile-sheet-backdrop" onclick="toggleMobileAppLauncher(false)"></div>
+    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-b from-slate-50 to-white rounded-t-3xl p-5 pb-8 shadow-2xl border-t border-slate-200 max-h-[85vh] overflow-y-auto space-y-4">
+      <div class="w-12 h-1.5 bg-slate-300 rounded-full mx-auto"></div>
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-black text-slate-900">📱 Shree Maa Rewa — App Hub</h3>
+          <p class="text-[11px] text-slate-500">Saare 11 modules, 3D app icons me</p>
+        </div>
+        <button type="button" onclick="toggleMobileAppLauncher(false)" class="p-2 bg-slate-200 rounded-full text-slate-700">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 text-white text-center">
+        <button type="button" onclick="launchMobileSection('dashboard')" class="app-launcher-tile bg-gradient-to-br from-blue-500 to-indigo-600 p-3.5 flex flex-col items-center gap-1.5">
+          <i data-lucide="home" class="w-6 h-6"></i><span class="text-[11px] font-black leading-tight">Dashboard</span>
+        </button>
+        <button type="button" onclick="launchMobileSection('portal')" class="app-launcher-tile bg-gradient-to-br from-emerald-500 to-teal-600 p-3.5 flex flex-col items-center gap-1.5">
+          <i data-lucide="globe" class="w-6 h-6"></i><span class="text-[11px] font-black leading-tight">70 Portals</span>
+        </button>
+        <button type="button" onclick="launchMobileSection('daily')" class="app-launcher-tile bg-gradient-to-br from-violet-500 to-purple-600 p-3.5 flex flex-col items-center gap-1.5">
+          <i data-lucide="receipt" class="w-6 h-6"></i><span class="text-[11px] font-black leading-tight">Daily Billing</span>
+        </button>
+        <button type="button" onclick="launchMobileSection('expense')" class="app-launcher-tile bg-gradient-to-br from-rose-500 to-pink-600 p-3.5 flex flex-col items-center gap-1.5">
+          <i data-lucide="book-open" class="w-6 h-6"></i><span class="text-[11px] font-black leading-tight">Cashbook</span>
+        </button>
+        <button type="button" onclick="launchMobileSection('lic')" class="app-launcher-tile bg-gradient-to-br from-cyan-500 to-sky-600 p-3.5 flex flex-col items-center gap-1.5">
+          <i data-lucide="shield-check" class="w-6 h-6"></i><span class="text-[11px] font-black leading-tight">LIC Records</span>
+        </button>
+        <button type="button" onclick="launchMobileSection('master')" class="app-launcher-tile bg-gradient-to-br from-indigo-500 to-blue-700 p-3.5 flex flex-col items-center gap-1.5">
+          <i data-lucide="database" class="w-6 h-6"></i><span class="text-[11px] font-black leading-tight">Master & Khata</span>
+        </button>
+        <button type="button" onclick="launchMobileSection('profile')" class="app-launcher-tile bg-gradient-to-br from-fuchsia-500 to-purple-700 p-3.5 flex flex-col items-center gap-1.5">
+          <i data-lucide="file-text" class="w-6 h-6"></i><span class="text-[11px] font-black leading-tight">A5 Invoices</span>
+        </button>
+        <button type="button" onclick="launchMobileSection('inventory')" class="app-launcher-tile bg-gradient-to-br from-amber-500 to-orange-600 p-3.5 flex flex-col items-center gap-1.5">
+          <i data-lucide="package" class="w-6 h-6"></i><span class="text-[11px] font-black leading-tight">Stock & Mat.</span>
+        </button>
+        <button type="button" onclick="launchMobileSection('resumemaker')" class="app-launcher-tile bg-gradient-to-br from-violet-500 to-fuchsia-600 p-3.5 flex flex-col items-center gap-1.5">
+          <i data-lucide="file-text" class="w-6 h-6"></i><span class="text-[11px] font-black leading-tight">Resume Maker</span>
+        </button>
+        <button type="button" onclick="launchMobileSection('photostudio')" class="app-launcher-tile bg-gradient-to-br from-pink-500 to-rose-600 p-3.5 flex flex-col items-center gap-1.5">
+          <i data-lucide="camera" class="w-6 h-6"></i><span class="text-[11px] font-black leading-tight">Photo Studio</span>
+        </button>
+        <button type="button" onclick="launchMobileSection('schoolbill')" class="app-launcher-tile bg-gradient-to-br from-sky-500 to-indigo-600 p-3.5 flex flex-col items-center gap-1.5">
+          <i data-lucide="graduation-cap" class="w-6 h-6"></i><span class="text-[11px] font-black leading-tight">School Billing</span>
+        </button>
+        <button type="button" onclick="launchMobileSection('backup')" class="app-launcher-tile bg-gradient-to-br from-teal-500 to-emerald-700 p-3.5 flex flex-col items-center gap-1.5">
+          <i data-lucide="cloud" class="w-6 h-6"></i><span class="text-[11px] font-black leading-tight">12. Backup</span>
+        </button>
+        <button type="button" onclick="toggleMobileAppLauncher(false); lockPortalNow();" class="col-span-3 app-launcher-tile bg-gradient-to-r from-slate-700 to-slate-900 p-3 flex items-center justify-center gap-2">
+          <i data-lucide="lock" class="w-4 h-4"></i><span class="text-xs font-black">Lock Portal</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-200">
+        <button type="button" onclick="toggleMobileAppLauncher(false); manualCloudSyncNow('pull');" class="btn-3d btn-3d-cyan rounded-2xl py-2.5 px-3 text-xs font-black">☁️ Pull from Cloud</button>
+        <button type="button" onclick="toggleMobileAppLauncher(false); manualCloudSyncNow('push');" class="btn-3d btn-3d-emerald rounded-2xl py-2.5 px-3 text-xs font-black">☁️ Push to Cloud</button>
       </div>
     </div>
   </div>
